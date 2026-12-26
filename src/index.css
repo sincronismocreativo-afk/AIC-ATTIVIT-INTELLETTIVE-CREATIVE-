@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", system-ui, -apple-system, sans-serif;
+  --font-condensed: "Barlow Condensed", system-ui, sans-serif;
+  --font-logo: "Antonio", "Barlow Condensed", sans-serif;
+
+  --color-aic-navy: #001744;
+  --color-aic-footer: #053060;
+  --color-aic-blue: #004488;
+  --color-aic-accent-blue: #004b93;
+  --color-aic-accent-green: #007a33;
+  --color-aic-accent-red: #8f1d2c;
+  --color-aic-ink: #1a1d23;
+  --color-aic-body: #2d333d;
+  --color-aic-muted: #5a6577;
+  --color-aic-line: #dce2ea;
+  --color-aic-surface: #f5f7fa;
+  --color-aic-bottom-bar: #0d1117;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-aic-body);
+    background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: #ffffff;
+    color: var(--color-aic-body);
+  }
+
+  ::selection {
+    background-color: #004488;
+    color: #ffffff;
+  }
+}
+
+.aic-tricolor-rule {
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    #004b93 0%,
+    #004b93 33.333%,
+    #007a33 33.333%,
+    #007a33 66.666%,
+    #8f1d2c 66.666%,
+    #8f1d2c 100%
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

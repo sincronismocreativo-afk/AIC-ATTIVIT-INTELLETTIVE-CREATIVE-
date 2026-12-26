@@ -1,0 +1,6 @@
+{
+  "name": "AIC Attività Intellettive Creative — Dott. Luca Falace",
+  "description": "Sito personale di studio, ricerca e consultazione della cronologia compiuta del Dott. Luca Falace — Attività Intellettive Creative AIC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
