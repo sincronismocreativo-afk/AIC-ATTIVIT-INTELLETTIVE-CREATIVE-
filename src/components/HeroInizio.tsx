@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ChevronRight, ExternalLink } from 'lucide-react';
 import { AicLogo } from './AicLogo';
+import { InstitutionLogoBadge } from './InstitutionLogo';
+import { INSTITUTION_LOGOS } from '../data/bookCovers';
 import { SITE_IDENTITY, type SectionId } from '../data/siteContent';
 import { CHRONO_ERA_BUCKETS, type EraId } from '../data/unifiedTimeline';
 
@@ -55,6 +57,7 @@ interface AcronymCard {
   label: string;
   query: string;
   imageUrl?: string;
+  imageBgClass?: string;
   isAicLogo?: boolean;
   monogram?: string;
   subLabel?: string;
@@ -104,33 +107,38 @@ const ACRONYM_CARDS: AcronymCard[] = [
   {
     label: 'Zenodo-CERN',
     query: 'Zenodo',
-    monogram: 'ZENODO',
-    subLabel: 'CERN · 4 DOI',
+    imageUrl: INSTITUTION_LOGOS.zenodoCern.src,
+    imageBgClass: INSTITUTION_LOGOS.zenodoCern.bgClass,
   },
   {
     label: 'MiC / MiBAC',
     query: 'MiBAC',
-    imageUrl: VERIFIED_MIBAC_IMG,
+    imageUrl: INSTITUTION_LOGOS.mibac.src,
+    imageBgClass: INSTITUTION_LOGOS.mibac.bgClass,
   },
   {
     label: 'UIBM',
     query: 'UIBM',
-    imageUrl: VERIFIED_UIBM_DOC,
+    imageUrl: INSTITUTION_LOGOS.uibm.src,
+    imageBgClass: INSTITUTION_LOGOS.uibm.bgClass,
   },
   {
     label: 'OPAC SBN',
     query: 'OPAC SBN',
-    imageUrl: VERIFIED_EVENTI_2012,
+    imageUrl: INSTITUTION_LOGOS.opacSbn.src,
+    imageBgClass: INSTITUTION_LOGOS.opacSbn.bgClass,
   },
   {
     label: 'DDS',
     query: 'Discoteca di Stato',
-    imageUrl: VERIFIED_DDS_DOC,
+    imageUrl: INSTITUTION_LOGOS.icbsaDark.src,
+    imageBgClass: INSTITUTION_LOGOS.icbsaDark.bgClass,
   },
   {
     label: 'MAXXI',
     query: 'MAXXI',
-    imageUrl: VERIFIED_PAN_DOC,
+    imageUrl: INSTITUTION_LOGOS.maxxi.src,
+    imageBgClass: INSTITUTION_LOGOS.maxxi.bgClass,
   },
   {
     label: 'Ecomondo',
@@ -353,11 +361,14 @@ export function HeroInizio({
       >
         {/* Zenodo · CERN — 4 */}
         <article className="border border-aic-line bg-white p-5 sm:p-6 text-center flex flex-col">
-          <CardThumb
-            alt="Depositi Zenodo-CERN"
-            monogram="ZENODO CERN"
-            subLabel="9 Livelli · 4 DOI"
-          />
+          <div className="mx-auto mb-3 h-[112px] w-[148px] sm:h-[124px] sm:w-[164px] overflow-hidden rounded border border-aic-line bg-[#0033a0] flex items-center justify-center p-2">
+            <img
+              src={INSTITUTION_LOGOS.zenodoCern.src}
+              alt={INSTITUTION_LOGOS.zenodoCern.alt}
+              loading="lazy"
+              className="max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-aic-blue">
             ZENODO · CERN
           </p>
@@ -403,6 +414,9 @@ export function HeroInizio({
             alt="Certificato ufficiale Brevetto GeniusOm — Ministero dello Sviluppo Economico, UIBM"
             contain
           />
+          <div className="flex items-center justify-center gap-2 mb-1">
+            <InstitutionLogoBadge logo={INSTITUTION_LOGOS.uibm} size="md" />
+          </div>
           <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-aic-blue">
             UIBM
           </p>
@@ -456,6 +470,10 @@ export function HeroInizio({
               src={VERIFIED_OPERA_CELESTE_PRESENTATION}
               alt="Presentazioni libri e conferenze di Luca Falace"
             />
+            <div className="flex items-center justify-center gap-2 mb-1">
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.opacSbn} size="md" />
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.mibac} size="md" />
+            </div>
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-aic-blue">
               SBN
             </p>
@@ -488,6 +506,11 @@ export function HeroInizio({
               alt="Documentazione Ministero per i Beni Culturali, 2007"
               contain
             />
+            <div className="flex flex-wrap items-center justify-center gap-2 mb-1">
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.mibac} size="md" />
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.icbsa} size="md" />
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.maxxi} size="md" />
+            </div>
             <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-aic-blue">
               MiBAC
             </p>
@@ -520,6 +543,9 @@ export function HeroInizio({
               monogram="41 INVENZIONI"
               subLabel="1998–2018"
             />
+            <div className="flex items-center justify-center mb-1">
+              <InstitutionLogoBadge logo={INSTITUTION_LOGOS.mibac} size="sm" />
+            </div>
             <p className="text-[11px] font-bold uppercase tracking-[0.05em] text-aic-blue">
               MINISTERO DEL DIRITTO D&apos;AUTORE
             </p>
@@ -642,7 +668,11 @@ export function HeroInizio({
               onClick={() => onOpenEnciclopedia(card.query)}
               className="border border-aic-line bg-white hover:border-aic-blue transition-colors text-left flex flex-col overflow-hidden cursor-pointer group"
             >
-              <div className="h-[118px] w-full bg-aic-surface flex items-center justify-center overflow-hidden border-b border-aic-line p-2">
+              <div
+                className={`h-[118px] w-full flex items-center justify-center overflow-hidden border-b border-aic-line p-2.5 ${
+                  card.imageBgClass ?? 'bg-aic-surface'
+                }`}
+              >
                 {card.isAicLogo ? (
                   <div className="scale-[0.58] origin-center">
                     <AicLogo variant="hero" />
@@ -652,7 +682,7 @@ export function HeroInizio({
                     src={card.imageUrl}
                     alt={card.label}
                     loading="lazy"
-                    className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    className="max-h-full max-w-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                   />
                 ) : (
                   <div className="h-full w-full bg-[#001744] text-white flex flex-col items-center justify-center px-2 text-center">
@@ -677,10 +707,13 @@ export function HeroInizio({
         <button
           type="button"
           onClick={() => onNavigate('fonti', { fontiTab: 'libri' })}
-          className="mt-5 w-full border border-aic-line bg-white hover:bg-aic-surface px-4 py-3.5 flex items-center gap-2 text-left text-[15px] font-bold text-aic-blue transition-colors cursor-pointer"
+          className="mt-5 w-full border border-aic-line bg-white hover:bg-aic-surface px-4 py-3.5 flex items-center justify-between gap-3 text-left text-[15px] font-bold text-aic-blue transition-colors cursor-pointer"
         >
-          <ChevronRight className="w-4 h-4 shrink-0" />
-          <span>Elenco pubblicazioni dal 2005 ad oggi (data, ISBN, OPAC SBN)</span>
+          <span className="inline-flex items-center gap-2 min-w-0">
+            <ChevronRight className="w-4 h-4 shrink-0" />
+            <span>Elenco pubblicazioni dal 2005 ad oggi (data, ISBN, OPAC SBN)</span>
+          </span>
+          <InstitutionLogoBadge logo={INSTITUTION_LOGOS.opacSbn} size="sm" />
         </button>
       </section>
 

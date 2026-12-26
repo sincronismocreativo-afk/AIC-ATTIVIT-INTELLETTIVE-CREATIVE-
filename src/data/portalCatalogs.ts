@@ -353,9 +353,9 @@ export const BOOKS_CATALOG: BookEntry[] = [
     "title": "22. L'Opera Celeste (Terza Edizione)",
     "year": 2013,
     "publisher": "Iemme Edizioni",
-    "isbn": "978-88-97776-08-6",
+    "isbn": "978-88-97776-08-6 (cartaceo) · 978-88-97776-36-9 (eBook)",
     "type": "art",
-    "description": "Terza Edizione ampliata del celebre romanzo alchemico-filosofico. Iemme Edizioni (2013) – ISBN: 978-88-97776-08-6."
+    "description": "Terza Edizione ampliata del celebre romanzo alchemico-filosofico. Iemme Edizioni (2013) – ISBN cartaceo: 978-88-97776-08-6 · ISBN eBook: 978-88-97776-36-9."
   },
   {
     "id": "book-legge-attrazione-saggio",
@@ -364,7 +364,7 @@ export const BOOKS_CATALOG: BookEntry[] = [
     "publisher": "Iemme Edizioni",
     "isbn": "978-88-97776-33-8",
     "type": "theory",
-    "description": "La Legge di Attrazione e il Potere del Pensiero Creativo. Iemme Edizioni (2013) – 105 pp. – ISBN: 978-88-97776-33-8 (eBook: 978-88-97776-34-5). Primo saggio italiano strutturato sul Sincronismo: raggiunto l'11° posto nelle classifiche di vendita."
+    "description": "La Legge di Attrazione e il Potere del Pensiero Creativo. Iemme Edizioni (2013, 3ª edizione, copertina verde) – 105 pp. – ISBN: 978-88-97776-33-8 (eBook: 978-88-97776-34-5). Citato nella rassegna «SanGiorgioRassegna» (dicembre 2016, a. 9 - n. 16) della Biblioteca San Giorgio di Pistoia al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità (PDF originale: https://www.sangiorgio.comune.pistoia.it/assets/NewSite/Attivita/Pubblicazioni/LeggeAttrazione.pdf)."
   },
   {
     "id": "book-catalogo-2013",

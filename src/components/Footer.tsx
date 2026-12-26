@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { AicLogo } from './AicLogo';
+import { InstitutionLogoBadge } from './InstitutionLogo';
+import { resolvePrimaryInstitutionLogo } from '../data/bookCovers';
 import {
   GENERAL_INFO_LINES,
   LEGAL_REGISTRIES,
@@ -64,13 +66,25 @@ export function Footer({ activeSection, onSelectSection }: FooterProps) {
                 REGISTRI LEGALI E ENTI DI TUTELA
               </h2>
               <ul role="list" className="space-y-4 text-[15.5px] leading-[1.55] text-white/90">
-                {LEGAL_REGISTRIES.map((reg) => (
-                  <li key={reg.id}>
-                    <strong className="font-bold text-white">{reg.entity}</strong>
-                    {' — '}
-                    <span>{reg.description}</span>
-                  </li>
-                ))}
+                {LEGAL_REGISTRIES.map((reg) => {
+                  const logo = resolvePrimaryInstitutionLogo(reg.entity);
+                  return (
+                    <li key={reg.id} className="flex items-start gap-3">
+                      {logo && (
+                        <InstitutionLogoBadge
+                          logo={logo}
+                          size="sm"
+                          className="mt-0.5 border-white/25"
+                        />
+                      )}
+                      <div className="min-w-0">
+                        <strong className="font-bold text-white">{reg.entity}</strong>
+                        {' — '}
+                        <span>{reg.description}</span>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </section>
 

@@ -324,10 +324,10 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica A",
-    "caption": "Presentazione de L'Opera Celeste, 2006: fotografia 1 di 20 dell'album dell'autore",
+    "caption": "Copertina integrale: L'Opera Celeste — Prima Edizione (O.R.O. Edizioni, 2005)",
     "title": "L'Opera Celeste (2005) — il primo volume",
-    "description": "Primo volume pubblicato: O.R.O. Edizioni, ISBN 88-901926-0-7, scheda OPAC SBN NAP0339379. Alle pp. 372–373 la priorità dell'Aero-Massaggiatore. Presentato da Laura Merlino.",
-    "url": null
+    "description": "Primo volume pubblicato (luglio 2005): O.R.O. Edizioni, ISBN 88-901926-0-7, scheda OPAC SBN NAP0339379. Alle pp. 372–373 la priorità dell'Aero-Massaggiatore. Presentato da Laura Merlino.",
+    "url": "https://lucafalace.altervista.org/libri-2/"
   },
   {
     "id": "scheda-023",
@@ -564,9 +564,9 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica A",
-    "caption": "Copertina: Sincronismo Creativo, Prima Edizione 2005, Studio degli Eventi Paralleli",
+    "caption": "Copertina: Sincronismo Creativo — Seconda Edizione (Einstein, Carl Gustav Jung e Mircea Eliade)",
     "title": "Il sincronismo creativo (Boopen, 2008)",
-    "description": "Il volume che dà nome alla teoria: Boopen, ISBN 978-88-6223-564-8, OPAC NAP0517141. Nello stesso anno L'arte e il simbolo (ISBN 978-88-6223-314-9, NAP0426652).",
+    "description": "Seconda edizione (Einstein, Carl Gustav Jung e Mircea Eliade in copertina) che dà nome alla teoria: Boopen, ISBN 978-88-6223-564-8, OPAC NAP0517141. Nello stesso anno L'arte e il simbolo (ISBN 978-88-6223-314-9, NAP0426652).",
     "url": null
   },
   {
@@ -654,10 +654,10 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica B",
-    "caption": "Presentazione de L'Opera Celeste, 2006: fotografia 1 di 20 dell'album dell'autore",
+    "caption": "Copertina: L'Opera Celeste — Seconda Edizione / Ristampa (2010)",
     "title": "L'Opera Celeste — Seconda Ristampa (Gruppo Editoriale L'Espresso, 2010)",
-    "description": "Seconda ristampa del romanzo alchemico filosofico, con lo stesso ISBN 88-901926-0-7 della prima edizione O.R.O. del 2005.",
-    "url": null
+    "description": "Seconda ristampa del romanzo alchemico filosofico (in collaborazione con Gruppo Editoriale L'Espresso — Il Mio Libro), con lo stesso ISBN 88-901926-0-7 della prima edizione O.R.O. del 2005.",
+    "url": "https://lucafalace.altervista.org/libri-2/"
   },
   {
     "id": "scheda-045",
@@ -924,10 +924,10 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica B",
-    "caption": "Presentazione de L'Opera Celeste, 2006: fotografia 1 di 20 dell'album dell'autore",
+    "caption": "Copertina: L'Opera Celeste — Seconda Edizione / eBook Kindle (2012)",
     "title": "L'Opera Celeste — eBook Kindle (Amazon KDP, 12 luglio 2012)",
     "description": "Edizione digitale Kindle ASIN B008KA6R0O del romanzo alchemico filosofico del 2005.",
-    "url": null
+    "url": "https://lucafalace.altervista.org/libri-2/"
   },
   {
     "id": "scheda-063",
@@ -1014,10 +1014,10 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica B",
-    "caption": "Copertina: il sincronismo creativo — la legge di attrazione e il fenomeno delle coincidenze significative",
+    "caption": "Copertina: il sincronismo creativo — la legge di attrazione e il fenomeno delle coincidenze significative (3ª edizione, iemme edizioni, copertina verde, 2013)",
     "title": "il sincronismo creativo — la legge di attrazione e il fenomeno delle coincidenze significative (iemme edizioni)",
-    "description": "Edizione iemme edizioni, collana rebis: la legge di attrazione e il fenomeno delle coincidenze significative. Copertina dell'autore.",
-    "url": null
+    "description": "Terza edizione iemme edizioni (2013), collana rebis: la legge di attrazione e il fenomeno delle coincidenze significative. N.B. Nella rassegna «SanGiorgioRassegna» (dicembre 2016, a. 9 - n. 16) della Biblioteca San Giorgio di Pistoia è citato al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità. Copertina dell'autore.",
+    "url": "https://www.sangiorgio.comune.pistoia.it/assets/NewSite/Attivita/Pubblicazioni/LeggeAttrazione.pdf"
   },
   {
     "id": "scheda-069",
@@ -1029,25 +1029,10 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica B",
-    "caption": "Presentazione de L'Opera Celeste, 2006: fotografia 1 di 20 dell'album dell'autore",
+    "caption": "Copertina: L'Opera Celeste — Terza Edizione (Iemme Edizioni, 2013)",
     "title": "L'Opera Celeste — Terza Edizione (Iemme Edizioni, 2013)",
-    "description": "Terza edizione cartacea Iemme Edizioni, ISBN 978-88-97776-08-6, distribuzione nelle librerie LaFeltrinelli, cronologia.",
-    "url": null
-  },
-  {
-    "id": "scheda-070",
-    "num": 70,
-    "era": "2010",
-    "year": 2013,
-    "displayDate": "2013",
-    "phase": "Fase 03",
-    "type": "Riconoscimento",
-    "discipline": "Filosofia",
-    "verification": "Verifica B",
-    "caption": "Presentazioni libri e conferenze di Luca Falace",
-    "title": "Biblioteca San Giorgio di Pistoia: Il Sincronismo Creativo tra i libri sulla sincronicità junghiana (2013)",
-    "description": "Nel 2013 la Biblioteca San Giorgio di Pistoia classifica «Il Sincronismo Creativo» (terza ristampa) tra i libri più rilevanti sulla sincronicità junghiana, «undicesimo libro in classifica mondiale» nella formulazione dell'autore.",
-    "url": null
+    "description": "Terza edizione Iemme Edizioni: ISBN cartaceo 978-88-97776-08-6 · ISBN eBook 978-88-97776-36-9, distribuzione nelle librerie LaFeltrinelli, cronologia.",
+    "url": "https://lucafalace.altervista.org/libri-2/"
   },
   {
     "id": "scheda-071",
@@ -1288,6 +1273,21 @@
     "title": "L.E.T.S.I.S. Robotics Platform – Sistema di Giunti Simpatetici (2015)",
     "description": "Invenzione aggiuntiva registrata dal sito Fondazione: architettura robotica basata su giunzioni risonanti sintonizzate magneticamente per coordinamento di micro-attuatori meccanici.",
     "url": null
+  },
+  {
+    "id": "scheda-070",
+    "num": 70,
+    "era": "2010",
+    "year": 2016,
+    "displayDate": "dicembre 2016 (volume 2013)",
+    "phase": "Fase 03",
+    "type": "Riconoscimento",
+    "discipline": "Filosofia",
+    "verification": "Verifica A",
+    "caption": "Copertina: Il Sincronismo Creativo, 3ª edizione iemme edizioni (2013, verde) — SanGiorgioRassegna (dicembre 2016, a. 9 - n. 16)",
+    "title": "Biblioteca San Giorgio di Pistoia: SanGiorgioRassegna «La Legge dell'Attrazione» (dicembre 2016)",
+    "description": "Nel dicembre 2016 la Biblioteca San Giorgio di Pistoia (SanGiorgioRassegna, a. 9 - n. 16, «La Legge dell'Attrazione — Può davvero cambiarci la vita?», p. 4) inserisce «Il sincronismo creativo: la Legge di Attrazione e il fenomeno delle coincidenze significative» (3ª edizione, iemme edizioni, 2013, copertina verde), segnalato al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità. Documento originale verificabile tramite screenshot allegato e PDF del Comune di Pistoia.",
+    "url": "https://www.sangiorgio.comune.pistoia.it/assets/NewSite/Attivita/Pubblicazioni/LeggeAttrazione.pdf"
   },
   {
     "id": "scheda-087",
@@ -2124,9 +2124,9 @@
     "type": "Pubblicazione",
     "discipline": "Filosofia",
     "verification": "Verifica B",
-    "caption": "Copertina: Sincronismo Creativo Il Metodo AIC, Teoria del Campo Unificato AIC-EC-HZ, S = φ(f)",
+    "caption": "Copertina: Sincronismo Creativo Il Metodo AIC & Il Campo Unificato Hertziano AIC-EC-HZ (4ª edizione con aggiornamento 2025–2026)",
     "title": "Edizione aggiornata 2026 del Metodo con Parte IV Zenodo",
-    "description": "Edizione aggiornata: mantiene l'originale 488 pagine (2024) e aggiunge una Parte IV che riassume e include integralmente i quattro paper Zenodo.",
+    "description": "Quarta edizione con aggiornamento (2025–2026): mantiene l'originale 488 pagine (2024) e aggiunge una Parte IV che riassume e include integralmente i quattro paper Zenodo.",
     "url": null
   },
   {

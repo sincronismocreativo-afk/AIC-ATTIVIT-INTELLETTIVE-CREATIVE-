@@ -6,7 +6,14 @@ import {
   ExternalLink,
   Search,
 } from 'lucide-react';
-import { resolveBookCoverByTitle } from '../data/bookCovers';
+import {
+  BOOK_COVERS,
+  BRAND_LOGOS,
+  FAMILY_PORTRAITS,
+  INSTITUTION_LOGOS,
+  resolveBookCoverByTitle,
+} from '../data/bookCovers';
+import { InstitutionLogoRow } from './InstitutionLogo';
 import {
   ARTWORKS_CATALOG,
   BOOKS_CATALOG,
@@ -46,6 +53,7 @@ const CORE_ENCYCLOPEDIA_ENTRIES: EnciclopediaEntry[] = [
     title: 'Fondazione Falace delle Attività Intellettive Creative',
     date: '2005–2026',
     source: 'Enciclopedia AIC',
+    coverImage: BRAND_LOGOS.fondazioneFalace.src,
     excerpt:
       'Progetto futuro della nuova seconda Fondazione con il nome di famiglia, distinto dalla Fondazione AIC costituita nel 2024.',
     paragraphs: [
@@ -61,6 +69,7 @@ const CORE_ENCYCLOPEDIA_ENTRIES: EnciclopediaEntry[] = [
     title: 'Fondazione AIC (costituita nel 2024)',
     date: '24/10/2024',
     source: 'Enciclopedia AIC',
+    coverImage: BRAND_LOGOS.aic.src,
     excerpt:
       'Fondazione costituita nel 2024 e inaugurata il 24 ottobre 2024 a Villa Scipione, Napoli; realtà distinta dal futuro Progetto Fondazione Falace.',
     paragraphs: [
@@ -106,6 +115,7 @@ const CORE_ENCYCLOPEDIA_ENTRIES: EnciclopediaEntry[] = [
     title: 'Paolo Falace',
     date: '1963–1994',
     source: 'Enciclopedia AIC',
+    coverImage: FAMILY_PORTRAITS.paolo.src,
     excerpt:
       'Zio di Luca Falace, attore di teatro classico, erudito shakespeariano e interprete cinematografico e televisivo (filmografia 1963–1994).',
     paragraphs: [
@@ -120,6 +130,7 @@ const CORE_ENCYCLOPEDIA_ENTRIES: EnciclopediaEntry[] = [
     title: 'Lucio Falace',
     date: 'Anni 1980–2008',
     source: 'Enciclopedia AIC',
+    coverImage: FAMILY_PORTRAITS.lucio.src,
     excerpt:
       'Padre di Luca Falace, inventore progettista elettronico, autore della prima lampada a risparmio energetico al mondo (RAI 1 Cervelloni 1995, Canale 5 Costanzo 1995).',
     paragraphs: [
@@ -149,12 +160,14 @@ const CORE_ENCYCLOPEDIA_ENTRIES: EnciclopediaEntry[] = [
     title: "L'Opera Celeste",
     date: '30/09/2005',
     source: 'Enciclopedia AIC',
+    coverImage: BOOK_COVERS.operaCeleste1,
     excerpt:
-      'Romanzo alchemico-filosofico (O.R.O. Edizioni, ISBN 88-901926-0-7, OPAC SBN NAP0339379), prima pubblicazione organica dell’autore.',
+      'Romanzo alchemico-filosofico (O.R.O. Edizioni, ISBN 88-901926-0-7, OPAC SBN NAP0339379), prima pubblicazione organica dell’autore (3 edizioni: 2005, 2010, 2013).',
     paragraphs: [
-      "Pubblicato nel 2005 con O.R.O. Edizioni e ristampato successivamente da Gruppo Editoriale L'Espresso (2010) e Iemme Edizioni (2013), L'Opera Celeste introduce il lessico simbolico e progettuale della ricerca AIC; alle pp. 372–373 espone l’anteriorità della Terapia dell’Aria.",
+      "Pubblicato in prima edizione nel 2005 con O.R.O. Edizioni (ISBN 88-901926-0-7, OPAC SBN NAP0339379), in seconda edizione/ristampa nel 2010 con il Gruppo Editoriale L'Espresso (Il Mio Libro) e in terza edizione nel 2013 con Iemme Edizioni (ISBN cartaceo 978-88-97776-08-6 · eBook 978-88-97776-36-9), L'Opera Celeste introduce il lessico simbolico e progettuale della ricerca AIC; alle pp. 372–373 espone l’anteriorità della Terapia dell’Aria.",
     ],
-    tags: ["L'Opera Celeste", 'ISBN 88-901926-0-7', 'OPAC SBN'],
+    tags: ["L'Opera Celeste", 'ISBN 88-901926-0-7', 'OPAC SBN', 'Iemme Edizioni'],
+    externalUrl: 'https://lucafalace.altervista.org/libri-2/',
   },
   {
     id: 'core-keely',
@@ -353,6 +366,7 @@ export function EnciclopediaView({ initialQuery = '' }: EnciclopediaViewProps) {
       title: dep.title,
       date: dep.published,
       source: 'CERN Zenodo',
+      coverImage: INSTITUTION_LOGOS.zenodoCern.src,
       excerpt: `DOI ${dep.doi} · ${dep.type}`,
       paragraphs: [dep.abstract, `Citazione APA: ${dep.citation}`],
       tags: ['CERN Zenodo', dep.doi, ...dep.keywords],
@@ -366,6 +380,7 @@ export function EnciclopediaView({ initialQuery = '' }: EnciclopediaViewProps) {
       title: `${p.title} (${p.code})`,
       date: String(p.year),
       source: 'Brevetti Lucio Falace',
+      coverImage: FAMILY_PORTRAITS.lucio.src,
       excerpt: `Codice ${p.code} · Ufficio ${p.office} · ${p.year}`,
       paragraphs: [
         `Brevetto storico di Lucio Falace registrato presso l’ufficio ${p.office} nel ${p.year}, codice ${p.code}.`,
@@ -508,7 +523,15 @@ export function EnciclopediaView({ initialQuery = '' }: EnciclopediaViewProps) {
         aria-label="Indice Enciclopedia AIC"
         className="lg:col-span-3 space-y-6 border border-aic-line rounded-lg bg-aic-surface p-5"
       >
-        <div>
+        <div className="space-y-2.5">
+          <div className="w-full aspect-[16/9] rounded border border-aic-line bg-[#b08d72] overflow-hidden">
+            <img
+              src={BRAND_LOGOS.fondazioneFalace.src}
+              alt={BRAND_LOGOS.fondazioneFalace.alt}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <p className="font-sans font-bold text-[12px] uppercase tracking-[0.06em] text-aic-blue">
             FF · Enciclopedia AIC
           </p>
@@ -756,6 +779,11 @@ export function EnciclopediaView({ initialQuery = '' }: EnciclopediaViewProps) {
                 ? ` · ${selectedEntry.tags.join(' · ')}`
                 : ''}
             </p>
+            <InstitutionLogoRow
+              text={`${selectedEntry.source} ${selectedEntry.title} ${selectedEntry.excerpt} ${selectedEntry.tags.join(' ')}`}
+              size="sm"
+              className="mt-3"
+            />
 
             <div className="mt-6 pt-6 border-t border-aic-line flex flex-col sm:flex-row gap-6 items-start">
               {selectedEntry.coverImage && (
@@ -1004,6 +1032,11 @@ export function EnciclopediaView({ initialQuery = '' }: EnciclopediaViewProps) {
                             {entry.excerpt}
                           </p>
                         )}
+                        <InstitutionLogoRow
+                          text={`${entry.source} ${entry.title} ${entry.excerpt}`}
+                          size="xs"
+                          className="mt-2"
+                        />
                       </button>
                     </li>
                   ))}

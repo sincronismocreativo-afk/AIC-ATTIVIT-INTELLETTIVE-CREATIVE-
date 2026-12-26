@@ -277,19 +277,7 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     alt: "Test sul Sincronismo Cerebrale — il pubblico dell'esperimento — archivio fotografico di Luca Falace",
   },
 
-  // 3 · Documenti ministeriali e presentazioni (4)
-  {
-    id: 'g-19',
-    category: 'documenti-ministeriali',
-    eyebrow: 'Ministero per i Beni e le Attività Culturali · Roma, 7 giugno 2007',
-    title: "Deposito legale CD-Rom «L'arte alchemica»",
-    description:
-      "La lettera ministeriale del 7 giugno 2007: le due copie in CD-Rom del video «L'arte alchemica» acquisite dalla Discoteca di Stato / Museo dell'Audiovisivo.",
-    imageUrl:
-      'https://lucafalace.altervista.org/wp-content/uploads/2017/11/MINISTERO2BDEI2BBENI2BCULTURALI_L2527ARTE2BALCHEMICA-1.jpg',
-    flickrUrl: FLICKR_PROFILE_URL,
-    alt: "Deposito legale CD-Rom «L'arte alchemica» — archivio fotografico di Luca Falace",
-  },
+  // 3 · Documenti ministeriali e presentazioni (5)
   {
     id: 'g-20',
     category: 'documenti-ministeriali',
@@ -323,6 +311,29 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     imageUrl:
       'https://lucafalace.altervista.org/wp-content/uploads/2017/11/PAN2_L2527ARTE2BINTELLETTUALE_L2527ARTE2BALCHEMICA_L2527OPERA2BCELESTE-1.jpg',
     alt: 'Presentazioni libri pubblicati — donazione al PAN — archivio fotografico di Luca Falace',
+  },
+  {
+    id: 'g-19',
+    category: 'documenti-ministeriali',
+    eyebrow: 'Ministero per i Beni e le Attività Culturali · Roma, 7 giugno 2007',
+    title: "Deposito legale CD-Rom «L'arte alchemica»",
+    description:
+      "La lettera ministeriale del 7 giugno 2007: le due copie in CD-Rom del video «L'arte alchemica» acquisite dalla Discoteca di Stato / Museo dell'Audiovisivo.",
+    imageUrl:
+      'https://lucafalace.altervista.org/wp-content/uploads/2017/11/MINISTERO2BDEI2BBENI2BCULTURALI_L2527ARTE2BALCHEMICA-1.jpg',
+    flickrUrl: FLICKR_PROFILE_URL,
+    alt: "Deposito legale CD-Rom «L'arte alchemica» — archivio fotografico di Luca Falace",
+  },
+  {
+    id: 'g-22b',
+    category: 'documenti-ministeriali',
+    eyebrow: 'Biblioteca San Giorgio di Pistoia · dicembre 2016 (a. 9 - n. 16)',
+    title: 'SanGiorgioRassegna — «La Legge dell’Attrazione — Può davvero cambiarci la vita?»',
+    description:
+      'Pubblicazione originale del Comune di Pistoia (dicembre 2016, pp. 1–4) che include «Il sincronismo creativo: la Legge di Attrazione e il fenomeno delle coincidenze significative» (3ª edizione, Iemme Edizioni, 2013, copertina verde), segnalato al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità.',
+    imageUrl:
+      '/assets/aistudio/Screenshot_20261226_141453_Chrome_ac87e517.jpg',
+    alt: 'SanGiorgioRassegna dicembre 2016 (a. 9 - n. 16) — Biblioteca San Giorgio di Pistoia — PDF originale',
   },
 
   // 4 · Tavole della ricerca (6)
@@ -377,25 +388,49 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     alt: 'Proprietà intellettuale e tutela delle AIC — archivio fotografico di Luca Falace',
   },
 
-  // 5 · Copertine dei libri (14)
+  // 5 · Copertine dei libri (17)
+  {
+    id: 'g-28a',
+    category: 'copertine-libri',
+    eyebrow: '2005 · 1ª edizione · O.R.O. Edizioni',
+    title: "L'OPERA CELESTE — Prima Edizione 2005",
+    description:
+      "Copertina integrale (piatto, dorso, quarta e alette) della prima edizione di L'Opera Celeste — Romanzo, O.R.O. Edizioni (luglio 2005), ISBN 88-901926-0-7, scheda OPAC SBN NAP0339379.",
+    imageUrl:
+      '/assets/aistudio/COPERTINA-PRIMA-EDIZIONE-LOPERACELESTE_fbc4187c.jpg',
+    alt: "L'OPERA CELESTE — Prima Edizione 2005 (O.R.O. Edizioni, copertina integrale) — archivio fotografico di Luca Falace",
+  },
   {
     id: 'g-29',
     category: 'copertine-libri',
-    eyebrow: '2005',
+    eyebrow: '2005 · 1ª edizione',
     title: 'SINCRONISMO CREATIVO — Prima Edizione 2005',
-    description: 'Prima Edizione 2005 in copertina.',
+    description: 'Prima Edizione 2005 (Leonardo da Vinci in copertina).',
     imageUrl:
-      '/assets/aistudio/Copertine_libri_Luca_Falace_o_1holc2nrfijo19m8vjjn95mil10_3551f1f2.png',
-    alt: 'SINCRONISMO CREATIVO — Prima Edizione 2005 — archivio fotografico di Luca Falace',
+      '/assets/aistudio/Copertine_libri_Luca_Falace_o_1holc2nrfijo19m8vjjn95mil10_3551f1f2_3551f1f2.png',
+    alt: 'SINCRONISMO CREATIVO — Prima Edizione 2005 (Leonardo da Vinci) — archivio fotografico di Luca Falace',
   },
   {
     id: 'g-30',
     category: 'copertine-libri',
-    eyebrow: '2012',
-    title: 'TEORIA DEGLI EVENTI PARALLELI — Sincronismo Creativo',
-    description: 'Edizione Teoria degli Eventi Paralleli · studio 1997–2005.',
-    imageUrl: '/assets/aistudio/20261116_Copertine_libri_20_121ea226.jpeg',
-    alt: 'TEORIA DEGLI EVENTI PARALLELI — Sincronismo Creativo — archivio fotografico di Luca Falace',
+    eyebrow: '2007–2008 · 2ª edizione',
+    title: 'SINCRONISMO CREATIVO — Seconda Edizione (Teoria degli Eventi Paralleli)',
+    description:
+      'Seconda edizione con Albert Einstein, Carl Gustav Jung e Mircea Eliade in copertina (Boopen 2007 / Photocity 2008 · studio 1997–2005).',
+    imageUrl:
+      '/assets/aistudio/20261116_Copertine_libri_20_121ea226_121ea226.jpeg',
+    alt: 'SINCRONISMO CREATIVO — Seconda Edizione (Einstein, Jung, Eliade) — archivio fotografico di Luca Falace',
+  },
+  {
+    id: 'g-30b',
+    category: 'copertine-libri',
+    eyebrow: "2010 · 2ª edizione / Ristampa · L'Espresso",
+    title: "L'OPERA CELESTE — Seconda Edizione (La Grande Opera Alchemica)",
+    description:
+      "Seconda edizione / ristampa del Romanzo Alchemico Filosofico L'Opera Celeste (O.R.O. Edizioni / Gruppo Editoriale L'Espresso — Il Mio Libro, 2010), ISBN 88-901926-0-7.",
+    imageUrl:
+      '/assets/aistudio/Copertine_libri_Luca_Falace_41b5m_JnTOL._UF1000_1000_QL80_FMwebp__c4155998.webp',
+    alt: "L'OPERA CELESTE — Seconda Edizione (sole azzurro) — archivio fotografico di Luca Falace",
   },
   {
     id: 'g-31',
@@ -410,11 +445,23 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
   {
     id: 'g-32',
     category: 'copertine-libri',
-    eyebrow: '2013 · Iemme Edizioni',
-    title: 'Il Sincronismo Creativo — La Legge di Attrazione',
-    description: 'La legge di attrazione e il fenomeno delle coincidenze significative.',
-    imageUrl: '/assets/aistudio/20261116_Copertine_libri_44_54155980.jpeg',
-    alt: 'Il Sincronismo Creativo — La Legge di Attrazione — archivio fotografico di Luca Falace',
+    eyebrow: '2013 · 3ª edizione · Iemme Edizioni',
+    title: 'Il Sincronismo Creativo — La Legge di Attrazione (copertina verde)',
+    description:
+      'Terza edizione iemme edizioni (2013), collana rebis: la legge di attrazione e il fenomeno delle coincidenze significative. N.B. Nella rassegna «SanGiorgioRassegna» (dicembre 2016, a. 9 - n. 16) della Biblioteca San Giorgio di Pistoia, al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità (PDF LeggeAttrazione.pdf).',
+    imageUrl:
+      '/assets/aistudio/Copertine_libri_Luca_Falace_91NYGsFiFxL._UF1000_1000_QL80_FMwebp__54155980.webp',
+    alt: 'Il Sincronismo Creativo — Terza Edizione iemme edizioni (verde) — archivio fotografico di Luca Falace',
+  },
+  {
+    id: 'g-32b',
+    category: 'copertine-libri',
+    eyebrow: '2013 · 3ª edizione · Iemme Edizioni',
+    title: "L'OPERA CELESTE — Terza Edizione (Iemme Edizioni)",
+    description:
+      "Terza edizione del Romanzo Alchemico Filosofico L'Opera Celeste, Iemme Edizioni (2013), collana rebis — ISBN cartaceo 978-88-97776-08-6 · ISBN eBook 978-88-97776-36-9.",
+    imageUrl: '/assets/aistudio/9788897776369_0_0_200_0_0_59f7053f.jpg',
+    alt: "L'OPERA CELESTE — Terza Edizione (Iemme Edizioni, lampada e mani) — archivio fotografico di Luca Falace",
   },
   {
     id: 'g-33',
@@ -439,12 +486,12 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
   {
     id: 'g-35',
     category: 'copertine-libri',
-    eyebrow: '2024 · 488 pagine',
-    title: 'SINCRONISMO CREATIVO IL METODO AIC',
-    description: 'Teoria del Campo Unificato AIC-EC-HZ, S = φ(f).',
+    eyebrow: '2024 · 4ª edizione · 488 pagine',
+    title: 'SINCRONISMO CREATIVO IL METODO AIC (copertina blu scuro)',
+    description: 'Quarta edizione 2024 — Teoria del Campo Unificato AIC-EC-HZ, S = φ(f).',
     imageUrl:
       '/assets/aistudio/Copertine_libri_Luca_Falace_o_1jrjtqf8l1j1ualbbsd93cr4e1a_3505f001.jpg',
-    alt: 'SINCRONISMO CREATIVO IL METODO AIC — archivio fotografico di Luca Falace',
+    alt: 'SINCRONISMO CREATIVO IL METODO AIC — 4ª edizione 2024 — archivio fotografico di Luca Falace',
   },
   {
     id: 'g-36',
@@ -477,6 +524,16 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     alt: 'ARCHETIPI SIMBOLI SINCRONICITÀ — Lapis Philosophorum, Volume III — archivio fotografico di Luca Falace',
   },
   {
+    id: 'g-42',
+    category: 'copertine-libri',
+    eyebrow: '2024',
+    title: "FREQUENZE HERTZIANE — Il linguaggio segreto dell'universo",
+    description: 'Con Il Metodo, 2024.',
+    imageUrl:
+      '/assets/aistudio/Copertine_libri_Luca_Falace_o_1jkrflfq9ga9iuv62a1vba14915_6ae3d409.jpg',
+    alt: "FREQUENZE HERTZIANE — Il linguaggio segreto dell'universo — archivio fotografico di Luca Falace",
+  },
+  {
     id: 'g-39',
     category: 'copertine-libri',
     eyebrow: '2025 · Volume Primo',
@@ -496,6 +553,27 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     alt: 'TEORIA DEL CAMPO UNIFICATO, VOLUME SECONDO — archivio fotografico di Luca Falace',
   },
   {
+    id: 'g-35c',
+    category: 'copertine-libri',
+    eyebrow: '2025–2026 · Ultima ristampa aggiornata',
+    title: 'SINCRONISMO CREATIVO — IL METODO AIC · TEORIA DEL CAMPO UNIFICATO AIC-EC-HZ',
+    description:
+      'Dal Sincronismo Creativo alla Teoria del Campo Unificato — S = φ(f) · Zenodo-CERN (2026) · MiC-MiBAC, UIBM, CERN-Zenodo, OPAC-SBN, DDS, MAXXI, SIAE-OLAF.',
+    imageUrl: '/assets/aistudio/20261116_Copertine_libri_12_3505f001.jpg',
+    alt: 'SINCRONISMO CREATIVO — IL METODO AIC · TEORIA DEL CAMPO UNIFICATO AIC-EC-HZ (ultima ristampa aggiornata 2025–2026)',
+  },
+  {
+    id: 'g-35b',
+    category: 'copertine-libri',
+    eyebrow: '2026–2027 · Edizione aggiornata',
+    title: 'SINCRONISMO CREATIVO IL METODO AIC & IL CAMPO UNIFICATO HERTZIANO AIC-EC-HZ',
+    description:
+      'S = φ(f), La Legge della Sincronicità — Conoscenza Infinita.',
+    imageUrl:
+      '/assets/aistudio/Copertina_nuovo_libro_2027_originale_48f9d43c_48f9d43c.webp',
+    alt: 'SINCRONISMO CREATIVO IL METODO AIC & IL CAMPO UNIFICATO HERTZIANO AIC-EC-HZ — archivio fotografico di Luca Falace',
+  },
+  {
     id: 'g-41',
     category: 'copertine-libri',
     eyebrow: '2026 · Volume Terzo, 730 pagine',
@@ -504,16 +582,6 @@ export const GALLERIA_PHOTOS: GalleriaPhotoItem[] = [
     imageUrl:
       '/assets/aistudio/Copertine_libri_Luca_Falace_o_1k4bbcm3aopnp4h1ump1qsjqpg15_00259c2a.jpg',
     alt: 'TEORIA DEL CAMPO UNIFICATO AIC-EC-HZ — VOLUME TERZO — archivio fotografico di Luca Falace',
-  },
-  {
-    id: 'g-42',
-    category: 'copertine-libri',
-    eyebrow: '2024',
-    title: "FREQUENZE HERTZIANE — Il linguaggio segreto dell'universo",
-    description: 'Con Il Metodo, 2024.',
-    imageUrl:
-      '/assets/aistudio/Copertine_libri_Luca_Falace_o_1jkrflfq9ga9iuv62a1vba14915_6ae3d409.jpg',
-    alt: "FREQUENZE HERTZIANE — Il linguaggio segreto dell'universo — archivio fotografico di Luca Falace",
   },
 ];
 

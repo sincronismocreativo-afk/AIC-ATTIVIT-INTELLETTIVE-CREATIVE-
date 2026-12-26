@@ -1,7 +1,18 @@
 import { useMemo, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
-import { resolveBookCoverByTitle } from '../data/bookCovers';
+import {
+  InstitutionLogoBadge,
+  InstitutionLogoRow,
+} from './InstitutionLogo';
+import {
+  BOOK_COVERS,
+  FAMILY_PORTRAITS,
+  FDL_MINISTERIAL_CERTIFICATION,
+  PISTOIA_RASSEGNA_2016,
+  resolveBookCoverByTitle,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
 import {
   CHRONO_ERA_BUCKETS,
   TIMELINE_150,
@@ -50,7 +61,11 @@ export function TimelinePage({
   const [phaseFilter, setPhaseFilter] = useState<string>(initialPhase);
   const [disciplineFilter, setDisciplineFilter] = useState<string>('all');
   const [localQuery, setLocalQuery] = useState<string>('');
-  const [zoomCover, setZoomCover] = useState<{ src: string; title: string } | null>(null);
+  const [zoomCover, setZoomCover] = useState<{
+    src: string;
+    title: string;
+    caption?: string;
+  } | null>(null);
 
   const filtered = useMemo(() => {
     const q = localQuery.trim().toLowerCase();
@@ -141,6 +156,7 @@ export function TimelinePage({
             Sintesi biografica cronologica dettagliata con certificazioni originali MiBAC,
             Discoteca di Stato (DDS), PAN, Premio Ecomondo 2014 e brevetto UIBM.
           </p>
+          <InstitutionLogoRow text="MiBAC DDS UIBM" size="sm" className="pt-1" />
         </div>
         <a
           href="https://photos.app.goo.gl/9FjzuviTSudBR4SUA"
@@ -308,13 +324,34 @@ export function TimelinePage({
 
                     <div className="md:col-span-10 space-y-4">
                       {yearGroup.items.map((rec) => {
+                        const isFdlCodedInvention = /^Invenzione FDL\b/i.test(rec.title);
+                        const isFdlVolumeRegistration = rec.id === 'scheda-111';
+                        const isFdlVolumeDoc = rec.id === 'scheda-099';
+                        const isPistoiaRassegna = rec.id === 'scheda-070';
+                        const isIemme2013Entry = rec.id === 'scheda-068';
+                        const isPaoloCard = rec.id === 'scheda-002';
+                        const isLucioCard = rec.id === 'scheda-003';
+                        const recFullText = `${rec.title} ${rec.description} ${rec.caption}`;
+                        const mentionsLucio =
+                          !isLucioCard && /\blucio\s+falace\b/i.test(recFullText);
+                        const mentionsPaolo =
+                          !isPaoloCard && /\bpaolo\s+falace\b/i.test(recFullText);
                         const isBookEntry =
                           /libr|pubblic|romanzo|saggio|volume|edizione|ebook|manuale|catalogo|rivista|preparazione/i.test(
                             `${rec.type} ${rec.title} ${rec.caption}`
                           ) && !/mostra|inaugurazion|brevett.*eco-tuta|rai 2|shark tank/i.test(rec.title);
-                        const coverSrc = isBookEntry
-                          ? resolveBookCoverByTitle(rec.title, rec.year)
-                          : undefined;
+                        const coverSrc =
+                          isPaoloCard
+                            ? FAMILY_PORTRAITS.paolo.src
+                            : isLucioCard
+                            ? FAMILY_PORTRAITS.lucio.src
+                            : isFdlCodedInvention || isFdlVolumeRegistration || isFdlVolumeDoc
+                            ? BOOK_COVERS.invenzioniCodiciFdl
+                            : isPistoiaRassegna
+                            ? BOOK_COVERS.sincronismoIemme2013
+                            : isBookEntry
+                            ? resolveBookCoverByTitle(rec.title, rec.year)
+                            : undefined;
                         return (
                           <article
                             key={rec.id}
@@ -322,21 +359,79 @@ export function TimelinePage({
                           >
                             <div className="flex flex-col sm:flex-row gap-4 sm:gap-5 items-start">
                               {coverSrc && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setZoomCover({ src: coverSrc, title: rec.title })
-                                  }
-                                  className="shrink-0 w-[86px] sm:w-[96px] aspect-[2/3] rounded border border-aic-line bg-aic-surface overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
-                                  aria-label={`Ingrandisci copertina: ${rec.title}`}
-                                >
-                                  <img
-                                    src={coverSrc}
-                                    alt={`Copertina: ${rec.title}`}
-                                    loading="lazy"
-                                    className="w-full h-full object-contain bg-white"
-                                  />
-                                </button>
+                                <div className="shrink-0 flex sm:flex-col gap-2.5">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setZoomCover({
+                                        src: coverSrc,
+                                        title:
+                                          isFdlCodedInvention || isFdlVolumeRegistration || isFdlVolumeDoc
+                                            ? `Invenzioni e Brevetti — I Codici FDL delle Invenzioni (41 invenzioni, 1998–2018)`
+                                            : rec.title,
+                                        caption:
+                                          isFdlCodedInvention || isFdlVolumeRegistration || isFdlVolumeDoc
+                                            ? `${FDL_MINISTERIAL_CERTIFICATION.isbn} · Volume depositato con data certa al Ministero del Diritto d’Autore.`
+                                            : undefined,
+                                      })
+                                    }
+                                    className="w-[86px] sm:w-[96px] aspect-[2/3] rounded border border-aic-line bg-aic-surface overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
+                                    aria-label={`Ingrandisci copertina: ${rec.title}`}
+                                  >
+                                    <img
+                                      src={coverSrc}
+                                      alt={`Copertina: ${
+                                        isFdlCodedInvention || isFdlVolumeRegistration || isFdlVolumeDoc
+                                          ? 'Invenzioni e Brevetti — I Codici FDL delle Invenzioni'
+                                          : rec.title
+                                      }`}
+                                      loading="lazy"
+                                      className="w-full h-full object-contain bg-white"
+                                    />
+                                  </button>
+                                  {isFdlVolumeRegistration && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setZoomCover({
+                                          src: FDL_MINISTERIAL_CERTIFICATION.imageSrc,
+                                          title: FDL_MINISTERIAL_CERTIFICATION.title,
+                                          caption: `${FDL_MINISTERIAL_CERTIFICATION.protocol} · ${FDL_MINISTERIAL_CERTIFICATION.isbn}`,
+                                        })
+                                      }
+                                      className="w-[86px] sm:w-[96px] aspect-[2/3] rounded border border-aic-line bg-aic-surface overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
+                                      aria-label={`Ingrandisci certificazione ministeriale: ${FDL_MINISTERIAL_CERTIFICATION.shortLabel}`}
+                                    >
+                                      <img
+                                        src={FDL_MINISTERIAL_CERTIFICATION.imageSrc}
+                                        alt={FDL_MINISTERIAL_CERTIFICATION.title}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover object-top bg-white"
+                                      />
+                                    </button>
+                                  )}
+                                  {isPistoiaRassegna && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setZoomCover({
+                                          src: PISTOIA_RASSEGNA_2016.imageSrc,
+                                          title: PISTOIA_RASSEGNA_2016.title,
+                                          caption: PISTOIA_RASSEGNA_2016.issue,
+                                        })
+                                      }
+                                      className="w-[86px] sm:w-[96px] aspect-[2/3] rounded border border-aic-line bg-aic-surface overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
+                                      aria-label={`Ingrandisci rassegna originale: ${PISTOIA_RASSEGNA_2016.shortLabel}`}
+                                    >
+                                      <img
+                                        src={PISTOIA_RASSEGNA_2016.imageSrc}
+                                        alt={PISTOIA_RASSEGNA_2016.title}
+                                        loading="lazy"
+                                        className="w-full h-full object-cover object-top bg-white"
+                                      />
+                                    </button>
+                                  )}
+                                </div>
                               )}
                               <div className="min-w-0 flex-1 w-full">
                                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-[13px] text-aic-muted">
@@ -368,6 +463,139 @@ export function TimelinePage({
                                 <p className="mt-2 text-[15.5px] leading-[1.66] text-aic-body">
                                   {rec.description}
                                 </p>
+                                <InstitutionLogoRow
+                                  text={`${recFullText} ${rec.url ?? ''}`}
+                                  size="xs"
+                                  className="mt-2.5"
+                                />
+
+                                {(mentionsLucio || mentionsPaolo) && (
+                                  <div className="mt-3 flex flex-wrap gap-3">
+                                    {mentionsLucio && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setZoomCover({
+                                            src: FAMILY_PORTRAITS.lucio.src,
+                                            title: FAMILY_PORTRAITS.lucio.title,
+                                            caption: FAMILY_PORTRAITS.lucio.caption,
+                                          })
+                                        }
+                                        className="inline-flex items-center gap-2.5 pr-3 border border-aic-line rounded bg-aic-surface/60 hover:border-aic-blue transition-colors cursor-zoom-in overflow-hidden"
+                                        aria-label={`Ingrandisci foto: ${FAMILY_PORTRAITS.lucio.title}`}
+                                      >
+                                        <img
+                                          src={FAMILY_PORTRAITS.lucio.src}
+                                          alt={FAMILY_PORTRAITS.lucio.alt}
+                                          loading="lazy"
+                                          className="w-11 h-11 object-cover object-top shrink-0"
+                                        />
+                                        <span className="text-[12px] font-bold text-aic-ink">
+                                          Lucio Falace
+                                        </span>
+                                      </button>
+                                    )}
+                                    {mentionsPaolo && (
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setZoomCover({
+                                            src: FAMILY_PORTRAITS.paolo.src,
+                                            title: FAMILY_PORTRAITS.paolo.title,
+                                            caption: FAMILY_PORTRAITS.paolo.caption,
+                                          })
+                                        }
+                                        className="inline-flex items-center gap-2.5 pr-3 border border-aic-line rounded bg-aic-surface/60 hover:border-aic-blue transition-colors cursor-zoom-in overflow-hidden"
+                                        aria-label={`Ingrandisci foto: ${FAMILY_PORTRAITS.paolo.title}`}
+                                      >
+                                        <img
+                                          src={FAMILY_PORTRAITS.paolo.src}
+                                          alt={FAMILY_PORTRAITS.paolo.alt}
+                                          loading="lazy"
+                                          className="w-11 h-11 object-cover object-top shrink-0"
+                                        />
+                                        <span className="text-[12px] font-bold text-aic-ink">
+                                          Paolo Falace
+                                        </span>
+                                      </button>
+                                    )}
+                                  </div>
+                                )}
+
+                                {(isPistoiaRassegna || isIemme2013Entry) && (
+                                  <div className="mt-3 p-3 rounded border border-aic-line bg-aic-surface/70 space-y-1.5">
+                                    <p className="text-[12.5px] leading-[1.55] text-aic-body">
+                                      <strong className="text-aic-ink">
+                                        Documento ufficiale (dicembre 2016):
+                                      </strong>{' '}
+                                      {PISTOIA_RASSEGNA_2016.note}
+                                    </p>
+                                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setZoomCover({
+                                            src: PISTOIA_RASSEGNA_2016.imageSrc,
+                                            title: PISTOIA_RASSEGNA_2016.title,
+                                            caption: PISTOIA_RASSEGNA_2016.issue,
+                                          })
+                                        }
+                                        className="text-[12.5px] font-bold text-aic-blue hover:underline cursor-pointer"
+                                      >
+                                        Apri immagine SanGiorgioRassegna (dicembre 2016)
+                                      </button>
+                                      <a
+                                        href={PISTOIA_RASSEGNA_2016.pdfUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-[12.5px] font-bold text-aic-blue hover:underline inline-flex items-center gap-1"
+                                      >
+                                        Apri PDF originale Biblioteca di Pistoia
+                                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                                      </a>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {(isFdlCodedInvention || isFdlVolumeRegistration) && (
+                                  <div className="mt-3 p-3 rounded border border-aic-line bg-aic-surface/70 space-y-1.5">
+                                    <p className="text-[12.5px] leading-[1.55] text-aic-body">
+                                      <strong className="text-aic-ink">
+                                        Tutela con data certa (Diritto d’Autore):
+                                      </strong>{' '}
+                                      {FDL_MINISTERIAL_CERTIFICATION.legalNote}
+                                    </p>
+                                    <div className="flex flex-wrap gap-x-4 gap-y-1">
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setZoomCover({
+                                            src: FDL_MINISTERIAL_CERTIFICATION.imageSrc,
+                                            title: FDL_MINISTERIAL_CERTIFICATION.title,
+                                            caption: `${FDL_MINISTERIAL_CERTIFICATION.protocol} · ${FDL_MINISTERIAL_CERTIFICATION.isbn}`,
+                                          })
+                                        }
+                                        className="text-[12.5px] font-bold text-aic-blue hover:underline cursor-pointer"
+                                      >
+                                        Apri certificazione ministeriale MiBACT (07/02/2020)
+                                      </button>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setZoomCover({
+                                            src: BOOK_COVERS.invenzioniCodiciFdl,
+                                            title:
+                                              'Invenzioni e Brevetti — I Codici FDL delle Invenzioni',
+                                            caption: `${FDL_MINISTERIAL_CERTIFICATION.isbn} · 41 invenzioni dal 1998 al 2018.`,
+                                          })
+                                        }
+                                        className="text-[12.5px] font-bold text-aic-blue hover:underline cursor-pointer"
+                                      >
+                                        Ingrandisci copertina del volume
+                                      </button>
+                                    </div>
+                                  </div>
+                                )}
 
                                 {rec.url && (
                                   <a
@@ -415,22 +643,28 @@ export function TimelinePage({
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -488,16 +722,23 @@ export function TimelinePage({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-[560px] w-full bg-white rounded-lg overflow-hidden shadow-2xl p-4 sm:p-5 space-y-3"
+            className="relative max-w-[680px] w-full bg-white rounded-lg overflow-hidden shadow-2xl p-4 sm:p-5 space-y-3"
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="font-sans font-bold text-[15px] text-aic-ink leading-snug">
-                {zoomCover.title}
-              </p>
+              <div className="space-y-0.5">
+                <p className="font-sans font-bold text-[15px] text-aic-ink leading-snug">
+                  {zoomCover.title}
+                </p>
+                {zoomCover.caption && (
+                  <p className="text-[12.5px] text-aic-muted leading-snug">
+                    {zoomCover.caption}
+                  </p>
+                )}
+              </div>
               <button
                 type="button"
                 onClick={() => setZoomCover(null)}
-                aria-label="Chiudi copertina"
+                aria-label="Chiudi immagine"
                 className="p-1 text-aic-muted hover:text-aic-ink cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
@@ -505,8 +746,8 @@ export function TimelinePage({
             </div>
             <img
               src={zoomCover.src}
-              alt={`Copertina: ${zoomCover.title}`}
-              className="w-full max-h-[75vh] object-contain rounded border border-aic-line bg-aic-surface"
+              alt={zoomCover.title}
+              className="w-full max-h-[78vh] object-contain rounded border border-aic-line bg-aic-surface"
             />
           </div>
         </div>

@@ -1,5 +1,17 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, ExternalLink, X } from 'lucide-react';
+import {
+  InstitutionLogoBadge,
+  InstitutionLogoBanner,
+} from './InstitutionLogo';
+import {
+  BOOK_COVERS,
+  BRAND_LOGOS,
+  FAMILY_PORTRAITS,
+  FDL_MINISTERIAL_CERTIFICATION,
+  INSTITUTION_LOGOS,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
 import {
   CONNECTED_PORTALS,
   INTEGRATED_GUARANTEE_REGISTER,
@@ -17,6 +29,12 @@ import {
 } from '../data/portalCatalogs';
 import type { SectionId } from '../data/siteContent';
 import { CHRONO_ERA_BUCKETS, type EraId } from '../data/unifiedTimeline';
+import {
+  VOLUME1_ACADEMIC_DETAILS,
+  VOLUME1_BUSINESS_EVENTS_7,
+  VOLUME1_FDL_INVENTIONS_41,
+  VOLUME1_PATENT_LICENSING_3,
+} from '../data/volume1ArchiveData';
 
 interface ProgettiPageProps {
   onSelectPeriod: (periodId: EraId, phaseFilter?: string) => void;
@@ -35,7 +53,13 @@ export function ProgettiPage({
   onOpenEnciclopedia,
 }: ProgettiPageProps) {
   const [showPatentsArchive, setShowPatentsArchive] = useState(false);
+  const [showVol1Details, setShowVol1Details] = useState(false);
   const [showHumanaCatalog, setShowHumanaCatalog] = useState(false);
+  const [zoomDoc, setZoomDoc] = useState<{
+    src: string;
+    title: string;
+    caption?: string;
+  } | null>(null);
   const [humanaCourseCat, setHumanaCourseCat] = useState<string>('Tutte');
   const [officeFilter, setOfficeFilter] = useState<'all' | 'IT' | 'WO'>('all');
 
@@ -65,21 +89,30 @@ export function ProgettiPage({
 
       {/* Primo progetto — Progetto Fondazione Falace */}
       <section aria-labelledby="progetto-ff-title" className="border border-aic-line rounded-lg bg-white p-6 sm:p-8 space-y-5">
-        <div>
-          <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
-            Primo progetto · Progetto futuro, nuova seconda Fondazione
-          </p>
-          <h2
-            id="progetto-ff-title"
-            className="mt-1.5 font-sans font-bold text-[26px] sm:text-[32px] leading-tight text-aic-ink"
-          >
-            Progetto Fondazione Falace delle Attività Intellettive Creative AIC
-          </h2>
-          <p className="mt-2.5 text-[15.5px] font-semibold text-aic-blue">
-            Due realtà distinte, mai da confondere: la Fondazione AIC, costituita nel
-            2024, e il Progetto Fondazione Falace delle Attività Intellettive Creative
-            AIC, la nuova seconda Fondazione con il nome di famiglia, progetto futuro.
-          </p>
+        <div className="flex flex-col md:flex-row md:items-start justify-between gap-5">
+          <div className="min-w-0">
+            <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
+              Primo progetto · Progetto futuro, nuova seconda Fondazione
+            </p>
+            <h2
+              id="progetto-ff-title"
+              className="mt-1.5 font-sans font-bold text-[26px] sm:text-[32px] leading-tight text-aic-ink"
+            >
+              Progetto Fondazione Falace delle Attività Intellettive Creative AIC
+            </h2>
+            <p className="mt-2.5 text-[15.5px] font-semibold text-aic-blue">
+              Due realtà distinte, mai da confondere: la Fondazione AIC, costituita nel
+              2024, e il Progetto Fondazione Falace delle Attività Intellettive Creative
+              AIC, la nuova seconda Fondazione con il nome di famiglia, progetto futuro.
+            </p>
+          </div>
+          <div className="w-full sm:w-[230px] md:w-[250px] aspect-[16/9] shrink-0 rounded-lg border border-aic-line bg-[#b08d72] overflow-hidden shadow-xs">
+            <img
+              src={BRAND_LOGOS.fondazioneFalace.src}
+              alt={BRAND_LOGOS.fondazioneFalace.alt}
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         <p className="text-[15.5px] leading-[1.68] text-aic-body max-w-[82ch]">
@@ -216,16 +249,26 @@ export function ProgettiPage({
 
       {/* FF · Patrimonio delle Attività Intellettive Creative */}
       <section aria-labelledby="ff-patrimonio-title" className="max-w-[940px] space-y-5">
-        <div className="border-b border-aic-line pb-3">
-          <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
-            Progetto futuro · Nuova seconda Fondazione · Nome di famiglia
-          </p>
-          <h2
-            id="ff-patrimonio-title"
-            className="mt-1 font-sans font-bold text-[24px] text-aic-blue"
-          >
-            FF · Fondazione Falace — Patrimonio delle Attività Intellettive Creative
-          </h2>
+        <div className="border-b border-aic-line pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
+              Progetto futuro · Nuova seconda Fondazione · Nome di famiglia
+            </p>
+            <h2
+              id="ff-patrimonio-title"
+              className="mt-1 font-sans font-bold text-[24px] text-aic-blue"
+            >
+              FF · Fondazione Falace — Patrimonio delle Attività Intellettive Creative
+            </h2>
+          </div>
+          <div className="w-[152px] h-[86px] shrink-0 rounded border border-aic-line bg-[#b08d72] overflow-hidden">
+            <img
+              src={BRAND_LOGOS.fondazioneFalace.src}
+              alt={BRAND_LOGOS.fondazioneFalace.alt}
+              loading="lazy"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
 
         <p className="text-[15.5px] leading-[1.68] text-aic-body">
@@ -281,17 +324,27 @@ export function ProgettiPage({
             Tutela del Patrimonio delle Attività Intellettive Creative di Luca Falace
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {SIX_PILLARS.map((pillar) => (
-              <article
-                key={pillar.num}
-                className="border border-aic-line rounded-lg bg-white p-4"
-              >
-                <p className="text-[12px] font-bold text-aic-blue tabular-nums">
-                  {pillar.num} · {pillar.entity}
-                </p>
-                <p className="mt-1 text-[14.5px] text-aic-body">{pillar.detail}</p>
-              </article>
-            ))}
+            {SIX_PILLARS.map((pillar) => {
+              const logo = resolvePrimaryInstitutionLogo(pillar.entity);
+              return (
+                <article
+                  key={pillar.num}
+                  className="border border-aic-line rounded-lg bg-white p-4 flex flex-col"
+                >
+                  {logo && (
+                    <InstitutionLogoBanner
+                      logo={logo}
+                      heightClass="h-[72px]"
+                      className="mb-3"
+                    />
+                  )}
+                  <p className="text-[12px] font-bold text-aic-blue tabular-nums">
+                    {pillar.num} · {pillar.entity}
+                  </p>
+                  <p className="mt-1 text-[14.5px] text-aic-body">{pillar.detail}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -305,6 +358,30 @@ export function ProgettiPage({
           >
             I Due Maestri di Famiglia — Arte & Scienza
           </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <figure className="border border-aic-line rounded overflow-hidden bg-aic-surface/40">
+              <img
+                src={FAMILY_PORTRAITS.lucio.src}
+                alt={FAMILY_PORTRAITS.lucio.alt}
+                loading="lazy"
+                className="w-full h-[140px] object-cover object-top"
+              />
+              <figcaption className="px-2.5 py-1.5 text-[12px] font-bold text-aic-ink border-t border-aic-line">
+                Lucio Falace · la Scienza
+              </figcaption>
+            </figure>
+            <figure className="border border-aic-line rounded overflow-hidden bg-aic-surface/40">
+              <img
+                src={FAMILY_PORTRAITS.paolo.src}
+                alt={FAMILY_PORTRAITS.paolo.alt}
+                loading="lazy"
+                className="w-full h-[140px] object-cover object-top"
+              />
+              <figcaption className="px-2.5 py-1.5 text-[12px] font-bold text-aic-ink border-t border-aic-line">
+                Paolo Falace · l&apos;Arte
+              </figcaption>
+            </figure>
+          </div>
           <p className="text-[15px] leading-[1.65] text-aic-body">
             <strong>Lucio Falace, la Scienza</strong> — Archivio Storico e Scientifico
             Paterno: la documentazione e le ricerche, pilastro scientifico e razionale
@@ -630,9 +707,17 @@ export function ProgettiPage({
 
             <div>
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-                <h3 className="font-sans font-bold text-[18px] text-aic-blue">
-                  Brevetti di Lucio Falace ({LUCIO_PATENTS_CATALOG.length})
-                </h3>
+                <div className="flex items-center gap-3">
+                  <img
+                    src={FAMILY_PORTRAITS.lucio.src}
+                    alt={FAMILY_PORTRAITS.lucio.alt}
+                    loading="lazy"
+                    className="w-11 h-11 rounded object-cover object-top border border-aic-line shrink-0"
+                  />
+                  <h3 className="font-sans font-bold text-[18px] text-aic-blue">
+                    Brevetti di Lucio Falace ({LUCIO_PATENTS_CATALOG.length})
+                  </h3>
+                </div>
                 <div className="flex gap-1.5">
                   {(['all', 'IT', 'WO'] as const).map((office) => (
                     <button
@@ -681,6 +766,191 @@ export function ProgettiPage({
         )}
       </section>
 
+      {/* Integrazione da Archivio Integrale Volume 1 di 6: 41 invenzioni FDL, licenze, formazione e convegni */}
+      <section className="border border-aic-line rounded-lg bg-white overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setShowVol1Details((v) => !v)}
+          aria-expanded={showVol1Details}
+          className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-aic-surface transition-colors cursor-pointer"
+        >
+          <div>
+            <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-blue">
+              Integrazione Archivio Integrale · Volume 1 di 6 (Sezioni 4, 5, 12, 13)
+            </p>
+            <h2 className="font-sans font-bold text-[19px] text-aic-ink mt-0.5">
+              Catalogo Codici FDL (0008–0041), Licenze Brevetti, Formazione &amp; Convegni
+            </h2>
+            <p className="text-[13.5px] text-aic-muted mt-0.5">
+              Elenco completo delle {VOLUME1_FDL_INVENTIONS_41.length} voci FDL documentate (0008–0041 su 41 invenzioni), 3 modalità di licenza, valutazioni 24 CFU FIT, ruoli d’impresa e {VOLUME1_BUSINESS_EVENTS_7.length} eventi 2013–2017.
+            </p>
+          </div>
+          {showVol1Details ? (
+            <ChevronUp className="w-4 h-4 text-aic-blue shrink-0" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-aic-muted shrink-0" />
+          )}
+        </button>
+
+        {showVol1Details && (
+          <div className="p-6 border-t border-aic-line space-y-8">
+            {/* 41 Invenzioni FDL */}
+            <div className="space-y-4">
+              <h3 className="font-sans font-bold text-[18px] text-aic-blue">
+                Sistema Codici FDL — Invenzioni e Brevetti (0008–0041)
+              </h3>
+              <div className="border border-aic-line rounded-lg bg-aic-surface/60 p-4 flex flex-col sm:flex-row gap-4 items-start">
+                <div className="shrink-0 flex gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setZoomDoc({
+                        src: BOOK_COVERS.invenzioniCodiciFdl,
+                        title: 'Invenzioni e Brevetti — I Codici FDL delle Invenzioni',
+                        caption: `${FDL_MINISTERIAL_CERTIFICATION.isbn} · 41 invenzioni dal 1998 al 2018.`,
+                      })
+                    }
+                    className="w-[82px] aspect-[2/3] rounded border border-aic-line bg-white overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
+                    aria-label="Ingrandisci copertina del volume Invenzioni e Brevetti"
+                  >
+                    <img
+                      src={BOOK_COVERS.invenzioniCodiciFdl}
+                      alt="Copertina: Invenzioni e Brevetti — I Codici FDL delle Invenzioni"
+                      loading="lazy"
+                      className="w-full h-full object-contain bg-white"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setZoomDoc({
+                        src: FDL_MINISTERIAL_CERTIFICATION.imageSrc,
+                        title: FDL_MINISTERIAL_CERTIFICATION.title,
+                        caption: `${FDL_MINISTERIAL_CERTIFICATION.protocol} · ${FDL_MINISTERIAL_CERTIFICATION.isbn}`,
+                      })
+                    }
+                    className="w-[82px] aspect-[2/3] rounded border border-aic-line bg-white overflow-hidden hover:border-aic-blue transition-colors cursor-zoom-in"
+                    aria-label={`Ingrandisci ${FDL_MINISTERIAL_CERTIFICATION.shortLabel}`}
+                  >
+                    <img
+                      src={FDL_MINISTERIAL_CERTIFICATION.imageSrc}
+                      alt={FDL_MINISTERIAL_CERTIFICATION.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-top bg-white"
+                    />
+                  </button>
+                </div>
+                <div className="space-y-1.5 text-[13.5px] leading-[1.55] text-aic-body">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <InstitutionLogoBadge logo={INSTITUTION_LOGOS.mibac} size="sm" />
+                    <p className="font-bold text-aic-ink">
+                      Tutela con data certa — Volume unico depositato al Ministero del Diritto d’Autore
+                    </p>
+                  </div>
+                  <p>{FDL_MINISTERIAL_CERTIFICATION.legalNote}</p>
+                  <p className="text-[12.5px] text-aic-muted">
+                    {FDL_MINISTERIAL_CERTIFICATION.protocol} · {FDL_MINISTERIAL_CERTIFICATION.isbn}
+                  </p>
+                </div>
+              </div>
+              <ul className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[13.5px]">
+                {VOLUME1_FDL_INVENTIONS_41.map((item) => (
+                  <li
+                    key={item.code}
+                    className="border border-aic-line rounded bg-aic-surface/40 px-3.5 py-2.5"
+                  >
+                    <p className="text-[11px] font-bold uppercase tracking-[0.04em] text-aic-blue">
+                      {item.group}
+                      {item.status ? ` · ${item.status}` : ''}
+                    </p>
+                    <p className="font-sans font-bold text-aic-ink mt-0.5">
+                      {item.title}
+                    </p>
+                    <p className="font-mono text-[11.5px] text-aic-muted break-all">
+                      {item.code}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* 3 Modalità di Licenza */}
+            <div>
+              <h3 className="font-sans font-bold text-[18px] text-aic-blue mb-3">
+                Modalità di Sfruttamento Legale dei Brevetti
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {VOLUME1_PATENT_LICENSING_3.map((lic) => (
+                  <article
+                    key={lic.title}
+                    className="border border-aic-line rounded bg-white p-4 space-y-1.5"
+                  >
+                    <h4 className="font-sans font-bold text-[15px] text-aic-ink">
+                      {lic.title}
+                    </h4>
+                    <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                      {lic.description}
+                    </p>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            {/* Formazione 24 CFU, materie e ruoli d'impresa */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="border border-aic-line rounded bg-aic-surface/40 p-4 space-y-2">
+                <h3 className="font-sans font-bold text-[16px] text-aic-blue">
+                  24 CFU FIT (2017–2018) &amp; Ambiti d&apos;insegnamento
+                </h3>
+                <ul className="space-y-1 text-[13.5px] text-aic-body list-disc pl-4">
+                  {VOLUME1_ACADEMIC_DETAILS.cfu24.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                  {VOLUME1_ACADEMIC_DETAILS.subjects.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border border-aic-line rounded bg-aic-surface/40 p-4 space-y-2">
+                <h3 className="font-sans font-bold text-[16px] text-aic-blue">
+                  Ruoli imprenditoriali e collaborazioni aggiuntive
+                </h3>
+                <ul className="space-y-1 text-[13.5px] text-aic-body list-disc pl-4">
+                  {VOLUME1_ACADEMIC_DETAILS.extraBusinessRoles.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* 8 Eventi imprenditoriali e televisivi */}
+            <div>
+              <h3 className="font-sans font-bold text-[18px] text-aic-blue mb-3">
+                Cronologia Convegni, Premi e Media (2013–2017)
+              </h3>
+              <ol className="divide-y divide-aic-line border-t border-b border-aic-line">
+                {VOLUME1_BUSINESS_EVENTS_7.map((ev) => (
+                  <li
+                    key={`${ev.date}-${ev.title}`}
+                    className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-5 items-baseline"
+                  >
+                    <div className="sm:col-span-3 text-[13.5px] font-bold text-aic-blue tabular-nums">
+                      {ev.date}
+                    </div>
+                    <div className="sm:col-span-9">
+                      <p className="font-sans font-bold text-[15px] text-aic-ink">
+                        {ev.title} — <span className="font-normal text-aic-muted">{ev.venue}</span>
+                      </p>
+                      <p className="text-[13.5px] text-aic-body">{ev.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        )}
+      </section>
+
       {/* Registro Integrato Garanzie */}
       <section aria-labelledby="garanzie-progetti-title" className="pt-8 border-t border-aic-line max-w-[920px]">
         <h2
@@ -694,20 +964,26 @@ export function ProgettiPage({
           Luca Falace
         </p>
         <ul className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden">
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-2"
-            >
-              <span className="text-[15px] font-semibold text-aic-ink">
-                <span className="text-aic-blue tabular-nums mr-2">{row.num}.</span>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-blue tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2"
+              >
+                <span className="inline-flex items-center gap-3 text-[15px] font-semibold text-aic-ink min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <span className="text-aic-blue tabular-nums mr-2">{row.num}.</span>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-blue tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
@@ -740,6 +1016,47 @@ export function ProgettiPage({
           </ul>
         </div>
       </section>
+
+      {zoomDoc && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={zoomDoc.title}
+          onClick={() => setZoomDoc(null)}
+          className="fixed inset-0 z-50 bg-black/80 p-4 sm:p-8 flex items-center justify-center"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-[680px] w-full bg-white rounded-lg overflow-hidden shadow-2xl p-4 sm:p-5 space-y-3"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-0.5">
+                <p className="font-sans font-bold text-[15px] text-aic-ink leading-snug">
+                  {zoomDoc.title}
+                </p>
+                {zoomDoc.caption && (
+                  <p className="text-[12.5px] text-aic-muted leading-snug">
+                    {zoomDoc.caption}
+                  </p>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setZoomDoc(null)}
+                aria-label="Chiudi immagine"
+                className="p-1 text-aic-muted hover:text-aic-ink cursor-pointer shrink-0"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <img
+              src={zoomDoc.src}
+              alt={zoomDoc.title}
+              className="w-full max-h-[78vh] object-contain rounded border border-aic-line bg-aic-surface"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

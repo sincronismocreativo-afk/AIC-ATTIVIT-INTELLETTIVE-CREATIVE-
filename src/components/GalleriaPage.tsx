@@ -9,6 +9,8 @@ import {
   X,
 } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
+import { resolvePrimaryInstitutionLogo } from '../data/bookCovers';
+import { InstitutionLogoBadge } from './InstitutionLogo';
 import {
   FLICKR_PROFILE_URL,
   GALLERIA_ALBUMS,
@@ -35,14 +37,19 @@ function PhotoFrame({
   const [failed, setFailed] = useState(false);
 
   if (photo.imageUrl && !failed) {
+    const isBookCover = photo.category === 'copertine-libri';
     return (
-      <div className={`w-full overflow-hidden bg-aic-surface ${aspectClass}`}>
+      <div
+        className={`w-full overflow-hidden ${isBookCover ? 'bg-white' : 'bg-aic-surface'} ${aspectClass}`}
+      >
         <img
           src={photo.imageUrl}
           alt={photo.alt}
           loading="lazy"
           onError={() => setFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.02] ${
+            isBookCover ? 'object-contain p-1.5' : 'object-cover'
+          }`}
         />
       </div>
     );
@@ -663,22 +670,28 @@ export function GalleriaPage({ onSelectPeriod, onNavigate }: GalleriaPageProps) 
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

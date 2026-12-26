@@ -42,11 +42,13 @@ export const CONNECTED_PORTALS = [
     num: '4',
     title: 'Portale Simulativo Humana Hub',
     description: 'Social network culturale internazionale.',
+    url: 'https://progetto-portale-fondazione-falace.vercel.app/',
   },
   {
     num: '5',
     title: 'Portale Unico con Flusso Continuo',
     description: 'Archivio digitale dinamico a consultazione interattiva.',
+    url: 'https://archivio-fondazione-falace.vercel.app/',
   },
 ];
 

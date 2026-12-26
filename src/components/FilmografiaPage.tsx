@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { ArrowRight, ExternalLink, Film, Play } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
+import { resolvePrimaryInstitutionLogo } from '../data/bookCovers';
+import { InstitutionLogoBadge } from './InstitutionLogo';
 import {
   FILMOGRAFIA_INTRO_LINKS,
   FILMOGRAFIA_INTRO_TEXT,
@@ -434,22 +436,28 @@ export function FilmografiaPage({ onSelectPeriod, onNavigate }: FilmografiaPageP
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

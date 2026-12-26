@@ -115,8 +115,23 @@ export const PORTAL_PDF_DOSSIERS: PortalPdfDossier[] = [
 
 export const ARCHIVE_PDF_DOCUMENTS: PortalPdfDossier[] = [
   {
-    title: 'La Legge di Attrazione — Comune di Pistoia, Biblioteca San Giorgio (PDF)',
-    description: 'Pubblicazione esterna verificata richiamata da Archivio Storico e Flusso Continuo.',
+    title: 'Archivio Integrale dei Portali 1, 2 e 4 — Volume 1 di 6 (PDF locale, 83 pp.)',
+    description: 'Sezioni 1–14 del Portale 1 (edizione anonimizzata): identità, biografia, teoria Zenodo-CERN, 83 invarianti, 41 invenzioni FDL e impresa.',
+    url: '/assets/aistudio/Archivio_Integrale_Volume_1_Anonimizzato_d27a8ac4.pdf',
+  },
+  {
+    title: 'PDF Sezione AIC (PDF locale, 12 pp., ed. anonimizzata)',
+    description: 'Sezione AIC completa in formato PDF locale: le due Fondazioni, 6 enti di tutela, fasi della ricerca, glossario, Registro Integrato Garanzie e indice cronologico.',
+    url: '/assets/aistudio/PDF_Sezione_AIC_Anonimizzato_814cfdab.pdf',
+  },
+  {
+    title: 'PDF Inizio e Presentazione (PDF locale, 204 pp., ed. anonimizzata)',
+    description: 'Raccolta integrale di Inizio e Presentazione in formato PDF locale: nota di sospensione fiduciaria 15 marzo 2024, 3 valori di presidio, Studio Frequenze, Sintonizzatore Hertziano, Volumi II–IV, registro ex FAIC e serie documentaria in 3 parti.',
+    url: '/assets/aistudio/PDF_Inizio_e_Presentazione_Anonimizzato_d3709dc3.pdf',
+  },
+  {
+    title: 'La Legge di Attrazione — Comune di Pistoia, SanGiorgioRassegna (dicembre 2016, PDF)',
+    description: 'Fonte ufficiale e autorevole (Biblioteca San Giorgio di Pistoia, dicembre 2016, a. 9 - n. 16): include «Il Sincronismo Creativo» (3ª edizione, iemme edizioni, 2013) al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità.',
     url: 'https://www.sangiorgio.comune.pistoia.it/assets/NewSite/Attivita/Pubblicazioni/LeggeAttrazione.pdf',
   },
   {
@@ -431,6 +446,21 @@ export const GROUPED_OFFICIAL_LINKS: {
         url: 'https://www.ristonews.com/sezione.asp?IdPost=1781&M=Eventi&C=Eventi',
         group: 'tv_premi_brevetti',
       },
+      {
+        title: 'Google Patents — ricerca famiglia Falace',
+        url: 'https://patents.google.com/?inventor=Falace',
+        group: 'tv_premi_brevetti',
+      },
+      {
+        title: 'Wayback Machine — Shark Tank Mediaset GeniusOm (novembre 2016)',
+        url: 'https://web.archive.org/web/20161126093234/http://sharktank.mediaset.it/progetti/geniusom_45.shtml',
+        group: 'tv_premi_brevetti',
+      },
+      {
+        title: 'Wayback Machine — Shark Tank Mediaset GeniusOm (luglio 2017)',
+        url: 'https://web.archive.org/web/20170704151927/http://sharktank.mediaset.it/progetti/geniusom_45.shtml',
+        group: 'tv_premi_brevetti',
+      },
     ],
   },
   {
@@ -641,6 +671,11 @@ export const GROUPED_OFFICIAL_LINKS: {
         group: 'siti_archivi',
       },
       {
+        title: 'Archivio Libri — Sequenza temporale delle pubblicazioni (Altervista)',
+        url: 'https://lucafalace.altervista.org/libri-2/',
+        group: 'siti_archivi',
+      },
+      {
         title: 'Academia.edu — Dott. Luca Falace',
         url: 'http://uibmbk.academia.edu/DottLucaFalace',
         group: 'siti_archivi',
@@ -708,6 +743,16 @@ export const GROUPED_OFFICIAL_LINKS: {
       {
         title: 'Community Zenodo — lucafalace-aic-unificato',
         url: 'https://zenodo.org/communities/lucafalace-aic-unificato',
+        group: 'siti_archivi',
+      },
+      {
+        title: 'Blog d’archivio — lucafalacefalaceluca.blogspot.it',
+        url: 'http://www.lucafalacefalaceluca.blogspot.it',
+        group: 'siti_archivi',
+      },
+      {
+        title: 'PayPal — Sostieni la ricerca (paypal.me/lucafalace)',
+        url: 'https://paypal.me/lucafalace',
         group: 'siti_archivi',
       },
     ],
@@ -1032,15 +1077,15 @@ export const CHRONOLOGICAL_PUBLICATIONS: ChronologicalPublication[] = [
     title:
       'Il Sincronismo Creativo: La Legge di Attrazione e il Fenomeno delle Coincidenze Significative — Iemme Edizioni',
     isbn: '978-88-97776-33-8',
-    note: 'Collana rebis; catalogo n. 23.',
+    note: '3ª edizione (2013), collana rebis (copertina verde); catalogo n. 23. N.B. Nella rassegna «SanGiorgioRassegna» (dicembre 2016, a. 9 - n. 16) della Biblioteca San Giorgio di Pistoia, al 13° posto in classifica mondiale dei libri propedeutici alla sincronicità (PDF LeggeAttrazione.pdf).',
   },
   {
     year: '2013',
     era: 'pre_ai',
     dateLabel: '2013 (terza edizione)',
     title: "L'Opera Celeste — Terza Edizione, Iemme Edizioni",
-    isbn: '978-88-97776-08-6',
-    note: 'Distribuzione nelle librerie LaFeltrinelli.',
+    isbn: '978-88-97776-08-6 (cartaceo) · 978-88-97776-36-9 (eBook)',
+    note: 'Distribuzione nelle librerie LaFeltrinelli. Sequenza temporale su lucafalace.altervista.org/libri-2/.',
   },
   {
     year: '2014',
@@ -1266,7 +1311,7 @@ export const CHRONOLOGICAL_PUBLICATIONS: ChronologicalPublication[] = [
     era: 'recent',
     dateLabel: '2026',
     title: 'Edizione aggiornata 2026 del Metodo con Parte IV Zenodo',
-    note: 'Mantiene le 488 pagine del 2024 e aggiunge la Parte IV con i quattro paper Zenodo.',
+    note: '4ª edizione con aggiornamento (2025–2026): mantiene le 488 pagine del 2024 e aggiunge la Parte IV con i quattro paper Zenodo.',
   },
   {
     year: '2026',
@@ -1513,6 +1558,13 @@ export const PATENT_CODES: PatentCodeItem[] = [
     code: 'WO2007/141636',
     details:
       'Deposito internazionale a nome di Viviana Falace e AnnaMaria De Martino.',
+  },
+  {
+    title: 'Aeromassaggiatore — Brevetto UIBM 2004',
+    code: 'ITNA20040063A1 (Cod. FDL 0014)',
+    details:
+      'Deposito 26 marzo 2004, pubblicazione ufficiale 26 settembre 2006. Pannello con micro-ugelli ad aria compressa prodotto in 30 esemplari commerciali.',
+    url: 'https://patents.google.com/?inventor=Falace',
   },
 ];
 

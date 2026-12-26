@@ -10,6 +10,11 @@ import {
   X,
 } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
+import {
+  FAMILY_PORTRAITS,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
+import { InstitutionLogoBadge } from './InstitutionLogo';
 import { LUCIO_PATENTS_CATALOG, PAOLO_WORKS_CATALOG } from '../data/portalCatalogs';
 import { CHRONO_ERA_BUCKETS, type EraId } from '../data/unifiedTimeline';
 
@@ -860,6 +865,12 @@ export function OriginiPage({ onSelectPeriod }: OriginiPageProps) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <article className="border border-aic-line rounded-lg bg-[#f6f8fc] p-5 space-y-2.5">
+            <img
+              src={FAMILY_PORTRAITS.paolo.src}
+              alt={FAMILY_PORTRAITS.paolo.alt}
+              loading="lazy"
+              className="w-full h-[180px] object-cover object-top rounded border border-aic-line bg-white"
+            />
             <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
               Paolo Falace (zio) · Arte · Tradizione umanistica e cinema
             </p>
@@ -891,6 +902,12 @@ export function OriginiPage({ onSelectPeriod }: OriginiPageProps) {
           </article>
 
           <article className="border border-aic-line rounded-lg bg-[#f6f8fc] p-5 space-y-2.5">
+            <img
+              src={FAMILY_PORTRAITS.lucio.src}
+              alt={FAMILY_PORTRAITS.lucio.alt}
+              loading="lazy"
+              className="w-full h-[180px] object-cover object-top rounded border border-aic-line bg-white"
+            />
             <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
               Lucio Falace (padre) · Scienza · Tradizione scientifica e brevetti
             </p>
@@ -955,22 +972,28 @@ export function OriginiPage({ onSelectPeriod }: OriginiPageProps) {
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

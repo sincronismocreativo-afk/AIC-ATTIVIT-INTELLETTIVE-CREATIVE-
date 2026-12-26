@@ -10,7 +10,15 @@ import {
   X,
 } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
-import { resolveBookCoverByTitle } from '../data/bookCovers';
+import {
+  InstitutionLogoBadge,
+  InstitutionLogoRow,
+} from './InstitutionLogo';
+import {
+  INSTITUTION_LOGOS,
+  resolveBookCoverByTitle,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
 import {
   AMAZON_KDP_LIST,
   ARCHIVE_PDF_DOCUMENTS,
@@ -345,6 +353,11 @@ export function FontiPage({
                     key={src.id}
                     className="border border-aic-line rounded-lg p-5 bg-white"
                   >
+                    <InstitutionLogoRow
+                      text={`${src.title} ${src.description}`}
+                      size="sm"
+                      className="mb-3"
+                    />
                     <h3 className="font-sans font-bold text-[16.5px] text-aic-blue">
                       {src.title}
                     </h3>
@@ -370,9 +383,14 @@ export function FontiPage({
                       <span className="font-sans font-bold text-[16px] text-aic-ink block">
                         {pat.title}
                       </span>
-                      <span className="text-[13.5px] font-semibold text-aic-blue tabular-nums">
+                      <span className="text-[13.5px] font-semibold text-aic-blue tabular-nums block">
                         {pat.code}
                       </span>
+                      <InstitutionLogoRow
+                        text={`${pat.title} ${pat.details}`}
+                        size="xs"
+                        className="mt-1.5"
+                      />
                     </div>
                     <div className="sm:col-span-8 text-[14.5px] leading-[1.6] text-aic-body">
                       <p>{pat.details}</p>
@@ -430,19 +448,23 @@ export function FontiPage({
                 Registri legali e enti di tutela
               </h2>
               <ul className="divide-y divide-aic-line border-t border-b border-aic-line">
-                {LEGAL_REGISTRIES.map((reg) => (
-                  <li
-                    key={reg.id}
-                    className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 items-baseline"
-                  >
-                    <div className="sm:col-span-4 font-sans font-bold text-[15.5px] text-aic-blue">
-                      {reg.entity}
-                    </div>
-                    <div className="sm:col-span-8 text-[15px] leading-[1.6] text-aic-body">
-                      {reg.description}
-                    </div>
-                  </li>
-                ))}
+                {LEGAL_REGISTRIES.map((reg) => {
+                  const logo = resolvePrimaryInstitutionLogo(reg.entity);
+                  return (
+                    <li
+                      key={reg.id}
+                      className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-center"
+                    >
+                      <div className="sm:col-span-4 flex items-center gap-3 font-sans font-bold text-[15.5px] text-aic-blue min-w-0">
+                        {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                        <span>{reg.entity}</span>
+                      </div>
+                      <div className="sm:col-span-8 text-[15px] leading-[1.6] text-aic-body">
+                        {reg.description}
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -468,6 +490,11 @@ export function FontiPage({
                     <p className="mt-1 text-[15px] leading-[1.6] text-aic-body">
                       {prot.object}
                     </p>
+                    <InstitutionLogoRow
+                      text={`${prot.title} ${prot.protocol} ${prot.office ?? ''} ${prot.object}`}
+                      size="xs"
+                      className="mt-2"
+                    />
                   </li>
                 ))}
               </ul>
@@ -490,6 +517,7 @@ export function FontiPage({
                 dell&apos;intelligenza artificiale, catalogati in OPAC SBN e depositati
                 MiC.
               </p>
+              <InstitutionLogoRow text="OPAC SBN MiC" size="md" className="mt-3" />
               <div className="mt-4 flex flex-wrap gap-3">
                 <a
                   href={FONTI_HUB_URLS.opacSearch}
@@ -778,18 +806,25 @@ export function FontiPage({
         {/* TAB 3: I quattro depositi Zenodo/CERN */}
         {activeTab === 'zenodo' && (
           <div className="mt-8 space-y-6 max-w-[940px]">
-            <div className="border border-aic-line rounded-lg bg-aic-surface p-5">
-              <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
-                Archivio Digitale Scientifico dell&apos;Unione Europea · Open Access
-              </p>
-              <h2 className="mt-1 font-sans font-bold text-[24px] text-aic-ink">
-                I quattro depositi Zenodo/CERN
-              </h2>
-              <p className="mt-1.5 text-[15px] leading-[1.62] text-aic-body">
-                La produzione teorica, brevettuale ed inventiva del Dott. Luca Falace è
-                depositata e catalogata con indici perenni DOI sui server del CERN di
-                Ginevra tramite il repository Zenodo.
-              </p>
+            <div className="border border-aic-line rounded-lg bg-aic-surface p-5 flex flex-col sm:flex-row sm:items-center gap-4">
+              <InstitutionLogoBadge
+                logo={INSTITUTION_LOGOS.zenodoCern}
+                size="lg"
+                className="shrink-0"
+              />
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-aic-blue">
+                  Archivio Digitale Scientifico dell&apos;Unione Europea · Open Access
+                </p>
+                <h2 className="mt-1 font-sans font-bold text-[24px] text-aic-ink">
+                  I quattro depositi Zenodo/CERN
+                </h2>
+                <p className="mt-1.5 text-[15px] leading-[1.62] text-aic-body">
+                  La produzione teorica, brevettuale ed inventiva del Dott. Luca Falace è
+                  depositata e catalogata con indici perenni DOI sui server del CERN di
+                  Ginevra tramite il repository Zenodo.
+                </p>
+              </div>
             </div>
 
             <ul role="list" className="space-y-5">
@@ -800,11 +835,14 @@ export function FontiPage({
                     key={dep.id}
                     className="border border-aic-line rounded-lg bg-white p-6"
                   >
-                    <p className="text-[13px] font-semibold text-aic-muted tabular-nums">
-                      {dep.published} · {dep.type} · DOI{' '}
-                      <span className="text-aic-blue">{dep.doi}</span>
-                    </p>
-                    <h3 className="mt-1.5 font-sans font-bold text-[20px] text-aic-blue leading-snug">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <InstitutionLogoBadge logo={INSTITUTION_LOGOS.zenodoCern} size="sm" />
+                      <p className="text-[13px] font-semibold text-aic-muted tabular-nums">
+                        {dep.published} · {dep.type} · DOI{' '}
+                        <span className="text-aic-blue">{dep.doi}</span>
+                      </p>
+                    </div>
+                    <h3 className="mt-2 font-sans font-bold text-[20px] text-aic-blue leading-snug">
                       {dep.title}
                     </h3>
                     <p className="mt-2.5 text-[15.5px] leading-[1.65] text-aic-body">
@@ -1144,20 +1182,26 @@ export function FontiPage({
           Luca Falace
         </p>
         <ul className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden">
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-2"
-            >
-              <span className="text-[15px] font-semibold text-aic-ink">
-                <span className="text-aic-blue tabular-nums mr-2">{row.num}.</span>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-blue tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2"
+              >
+                <span className="inline-flex items-center gap-3 text-[15px] font-semibold text-aic-ink min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <span className="text-aic-blue tabular-nums mr-2">{row.num}.</span>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-blue tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 

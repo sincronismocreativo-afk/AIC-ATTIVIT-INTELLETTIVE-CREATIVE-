@@ -1,5 +1,16 @@
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, ChevronDown, ChevronUp, ExternalLink } from 'lucide-react';
 import { AicLogo } from './AicLogo';
+import {
+  InstitutionLogoBadge,
+  InstitutionLogoBanner,
+  InstitutionLogoRow,
+} from './InstitutionLogo';
+import {
+  BRAND_LOGOS,
+  FAMILY_PORTRAITS,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
 import {
   AIC_GLOSSARY_GROUPS,
   CONNECTED_PORTALS,
@@ -14,6 +25,32 @@ import {
 } from '../data/portalCatalogs';
 import { SITE_IDENTITY } from '../data/siteContent';
 import { CHRONO_ERA_BUCKETS, type EraId } from '../data/unifiedTimeline';
+import {
+  VOLUME1_BIBLIOGRAPHY_14,
+  VOLUME1_BIO_TRANSDUCERS,
+  VOLUME1_COMPARATIVE_MODELS,
+  VOLUME1_CYCLE_7_STAGES,
+  VOLUME1_EQUATIONS,
+  VOLUME1_LHCB_RESPONSE_2026,
+  VOLUME1_OUTCOMES_10,
+  VOLUME1_PATTERNS_6,
+  VOLUME1_REPRESENTATIVE_TRACKS_8,
+  VOLUME1_RESONANCE_STATES,
+  VOLUME1_SYNC_BIOMETRICS,
+  VOLUME1_TECH_PARAMS,
+} from '../data/volume1ArchiveData';
+import {
+  DOC_SERIES_3_PARTS,
+  DOC_SERIES_SUMMARY,
+  EX_FAIC_CHAPTERS_11,
+  FONDAZIONE_AIC_SUSPENSION_NOTE,
+  PRESIDIO_VALUES_3,
+  RELATED_NOTARIAL_VOLUMES,
+  SEDE_AIC_VOLUME2_INDEX_10,
+  SINTONIZZATORE_CARRIERS_5,
+  SINTONIZZATORE_NOTE,
+  STUDIO_FREQUENZE_TRACKS_4,
+} from '../data/previousPdfsData';
 
 interface AicPageProps {
   onOpenEnciclopedia: (query?: string) => void;
@@ -21,6 +58,15 @@ interface AicPageProps {
 }
 
 export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
+  const [showVol1Supplement, setShowVol1Supplement] = useState(false);
+  const [vol1Tab, setVol1Tab] = useState<
+    'equazioni' | 'biometria' | 'ciclo' | 'hardware' | 'modelli' | 'bibliografia'
+  >('equazioni');
+  const [showPrevPdfSupplement, setShowPrevPdfSupplement] = useState(false);
+  const [prevPdfTab, setPrevPdfTab] = useState<
+    'presidio' | 'frequenze' | 'volumi' | 'documentario'
+  >('presidio');
+
   return (
     <div className="mt-6 space-y-14">
       {/* Introduzione enti di tutela e titolo AIC */}
@@ -35,6 +81,11 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
             Stato · 6. Museo MAXXI
           </strong>
         </p>
+        <InstitutionLogoRow
+          text="MiC MiBAC UIBM OPAC SBN CERN Zenodo Discoteca di Stato MAXXI"
+          size="md"
+          className="mt-3"
+        />
 
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-8">
@@ -123,14 +174,24 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
         <div className="mt-7 grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
           {/* Fondazione AIC */}
           <article className="border border-aic-line rounded-lg bg-white p-6 sm:p-7 space-y-4">
-            <div>
-              <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-blue">
-                Costituita nel 2024 · Inaugurata il 24 ottobre 2024 a Villa Scipione,
-                Napoli
-              </p>
-              <h3 className="mt-1.5 font-sans font-bold text-[23px] text-aic-blue">
-                Fondazione AIC
-              </h3>
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-blue">
+                  Costituita nel 2024 · Inaugurata il 24 ottobre 2024 a Villa Scipione,
+                  Napoli
+                </p>
+                <h3 className="mt-1.5 font-sans font-bold text-[23px] text-aic-blue">
+                  Fondazione AIC
+                </h3>
+              </div>
+              <div className="w-[74px] h-[74px] shrink-0 rounded border border-aic-line bg-[#000b33] overflow-hidden flex items-center justify-center">
+                <img
+                  src={BRAND_LOGOS.aic.src}
+                  alt={BRAND_LOGOS.aic.alt}
+                  loading="lazy"
+                  className="w-full h-full object-contain"
+                />
+              </div>
             </div>
             <p className="text-[15.5px] leading-[1.68] text-aic-body">
               La Fondazione AIC nasce sulla base della formazione in arte e scienza
@@ -168,14 +229,24 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
 
           {/* Progetto Fondazione Falace */}
           <article className="border border-aic-line rounded-lg bg-aic-surface p-6 sm:p-7 space-y-4">
-            <div>
-              <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-navy">
-                Progetto futuro · Nuova seconda Fondazione · Nome di famiglia
-              </p>
-              <h3 className="mt-1.5 font-sans font-bold text-[23px] text-aic-navy leading-snug">
-                FF · Progetto Fondazione Falace delle Attività Intellettive Creative
-                AIC
-              </h3>
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+              <div>
+                <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-navy">
+                  Progetto futuro · Nuova seconda Fondazione · Nome di famiglia
+                </p>
+                <h3 className="mt-1.5 font-sans font-bold text-[23px] text-aic-navy leading-snug">
+                  FF · Progetto Fondazione Falace delle Attività Intellettive Creative
+                  AIC
+                </h3>
+              </div>
+              <div className="w-[148px] h-[84px] shrink-0 rounded border border-aic-line bg-[#b08d72] overflow-hidden flex items-center justify-center">
+                <img
+                  src={BRAND_LOGOS.fondazioneFalace.src}
+                  alt={BRAND_LOGOS.fondazioneFalace.alt}
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
             </div>
             <p className="text-[15.5px] leading-[1.68] text-aic-body">
               La nuova Fondazione Falace, con il nome di famiglia, è un nuovo
@@ -272,22 +343,32 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
         </p>
 
         <ol className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {SIX_PILLARS.map((pillar) => (
-            <li
-              key={pillar.num}
-              className="border border-aic-line rounded-lg p-5 bg-white"
-            >
-              <p className="text-[12.5px] font-bold text-aic-blue tabular-nums">
-                {pillar.num}
-              </p>
-              <h3 className="mt-1 font-sans font-bold text-[17px] text-aic-ink leading-snug">
-                {pillar.entity}
-              </h3>
-              <p className="mt-1.5 text-[14.5px] leading-[1.6] text-aic-body">
-                {pillar.detail}
-              </p>
-            </li>
-          ))}
+          {SIX_PILLARS.map((pillar) => {
+            const logo = resolvePrimaryInstitutionLogo(pillar.entity);
+            return (
+              <li
+                key={pillar.num}
+                className="border border-aic-line rounded-lg p-5 bg-white flex flex-col"
+              >
+                {logo && (
+                  <InstitutionLogoBanner
+                    logo={logo}
+                    heightClass="h-[80px]"
+                    className="mb-3.5"
+                  />
+                )}
+                <p className="text-[12.5px] font-bold text-aic-blue tabular-nums">
+                  {pillar.num}
+                </p>
+                <h3 className="mt-1 font-sans font-bold text-[17px] text-aic-ink leading-snug">
+                  {pillar.entity}
+                </h3>
+                <p className="mt-1.5 text-[14.5px] leading-[1.6] text-aic-body">
+                  {pillar.detail}
+                </p>
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -315,6 +396,30 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
             — Archivio Storico Artistico, Teatrale, RAI e Cinematografico:
             quarant&apos;anni di attività artistica e culturale d&apos;avanguardia.
           </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+            <figure className="border border-aic-line rounded-lg bg-white overflow-hidden">
+              <img
+                src={FAMILY_PORTRAITS.lucio.src}
+                alt={FAMILY_PORTRAITS.lucio.alt}
+                loading="lazy"
+                className="w-full h-[180px] object-cover object-top bg-aic-surface"
+              />
+              <figcaption className="px-3 py-2 text-[12.5px] font-semibold text-aic-ink border-t border-aic-line">
+                Lucio Falace (padre) · Scienza
+              </figcaption>
+            </figure>
+            <figure className="border border-aic-line rounded-lg bg-white overflow-hidden">
+              <img
+                src={FAMILY_PORTRAITS.paolo.src}
+                alt={FAMILY_PORTRAITS.paolo.alt}
+                loading="lazy"
+                className="w-full h-[180px] object-cover object-top bg-aic-surface"
+              />
+              <figcaption className="px-3 py-2 text-[12.5px] font-semibold text-aic-ink border-t border-aic-line">
+                Paolo Falace (zio) · Arte e scena
+              </figcaption>
+            </figure>
+          </div>
           <p className="text-[15.5px] leading-[1.68] text-aic-body">
             La futura Fondazione Falace estende la propria missione oltre il
             patrimonio familiare, aprendo le porte al mondo intero, con lo stesso
@@ -369,9 +474,20 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
             inaugurata il 24 ottobre 2024 a Villa Scipione, Napoli.
           </p>
           <p className="text-[15px] leading-[1.65] text-aic-muted">
-            Terza ristampa de <em>Il Sincronismo Creativo</em> (2013): Biblioteca
-            San Giorgio di Pistoia, undicesimo libro rilevante al mondo sulla
-            sincronicità junghiana, unico italiano.
+            Terza edizione de <em>Il Sincronismo Creativo</em> (Iemme Edizioni,
+            2013, copertina verde): nella rassegna di dicembre 2016 della
+            Biblioteca San Giorgio di Pistoia (<em>SanGiorgioRassegna</em>, a. 9
+            - n. 16) al 13° posto in classifica mondiale dei libri propedeutici
+            alla sincronicità — fonte ufficiale{' '}
+            <a
+              href="https://www.sangiorgio.comune.pistoia.it/assets/NewSite/Attivita/Pubblicazioni/LeggeAttrazione.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-aic-blue hover:underline font-medium"
+            >
+              PDF originale Biblioteca San Giorgio di Pistoia
+            </a>
+            .
           </p>
         </div>
 
@@ -458,7 +574,26 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
                 role="list"
                 className="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"
               >
-                {group.items.map((item) => (
+                {group.items.map((item) => {
+                  const portrait =
+                    item.label === 'Lucio Falace'
+                      ? FAMILY_PORTRAITS.lucio
+                      : item.label === 'Paolo Falace'
+                      ? FAMILY_PORTRAITS.paolo
+                      : undefined;
+                  const brandLogo =
+                    item.label === 'Fondazione Falace'
+                      ? { ...BRAND_LOGOS.fondazioneFalace, bg: 'bg-[#b08d72]', fit: 'object-cover' }
+                      : item.label === 'AIC' ||
+                        item.label === 'Attività Intellettive Creative' ||
+                        item.label === 'Fondazione AIC'
+                      ? { ...BRAND_LOGOS.aic, bg: 'bg-[#000b33]', fit: 'object-contain' }
+                      : undefined;
+                  const instLogo =
+                    !portrait && !brandLogo
+                      ? resolvePrimaryInstitutionLogo(item.label, { preferDarkIcbsa: true })
+                      : undefined;
+                  return (
                   <li key={item.label}>
                     <button
                       type="button"
@@ -466,6 +601,35 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
                       className="w-full h-full border border-aic-line rounded-lg p-4 bg-white hover:border-aic-blue hover:bg-aic-surface transition-colors text-left flex flex-col justify-between cursor-pointer group"
                     >
                       <div>
+                        {portrait && (
+                          <div className="mb-3 overflow-hidden rounded border border-aic-line bg-aic-surface aspect-[4/3]">
+                            <img
+                              src={portrait.src}
+                              alt={portrait.alt}
+                              loading="lazy"
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </div>
+                        )}
+                        {brandLogo && (
+                          <div
+                            className={`mb-3 overflow-hidden rounded border border-aic-line h-[88px] flex items-center justify-center ${brandLogo.bg}`}
+                          >
+                            <img
+                              src={brandLogo.src}
+                              alt={brandLogo.alt}
+                              loading="lazy"
+                              className={`max-h-full max-w-full w-full h-full ${brandLogo.fit}`}
+                            />
+                          </div>
+                        )}
+                        {instLogo && (
+                          <InstitutionLogoBanner
+                            logo={instLogo}
+                            heightClass="h-[78px]"
+                            className="mb-3"
+                          />
+                        )}
                         <span className="font-sans font-bold text-[16.5px] text-aic-blue group-hover:underline block">
                           {item.label}
                         </span>
@@ -478,7 +642,8 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
                       </span>
                     </button>
                   </li>
-                ))}
+                  );
+                })}
               </ul>
             </div>
           ))}
@@ -523,10 +688,584 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
                 <p className="mt-1.5 text-[14.5px] leading-[1.6] text-aic-body">
                   {phase.description}
                 </p>
+                <InstitutionLogoRow
+                  text={`${phase.title} ${phase.description}`}
+                  size="sm"
+                  className="mt-3"
+                />
               </button>
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Integrazione scientifica da Archivio Integrale Vol. 1 di 6 (espandibile) */}
+      <section aria-labelledby="aic-vol1-title" className="pt-4">
+        <div className="border border-aic-line rounded-lg bg-white overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowVol1Supplement((v) => !v)}
+            aria-expanded={showVol1Supplement}
+            className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-aic-surface transition-colors cursor-pointer"
+          >
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-blue">
+                Integrazione Archivio Integrale · Volume 1 di 6 (Sezioni 6–11)
+              </p>
+              <h2
+                id="aic-vol1-title"
+                className="font-sans font-bold text-[20px] text-aic-ink mt-0.5"
+              >
+                Corpus Matematico, Parametri Biometrici, 10 Risultanze &amp; Bibliografia Zenodo-CERN
+              </h2>
+              <p className="text-[13.5px] text-aic-muted mt-0.5">
+                {VOLUME1_EQUATIONS.length} formule principali, 9 livelli biometrici, 7 stadi operativi, risposta LHCb 2026, 6 pattern isocronici, 8 tracce a 432 Hz e {VOLUME1_BIBLIOGRAPHY_14.length} riferimenti.
+              </p>
+            </div>
+            {showVol1Supplement ? (
+              <ChevronUp className="w-4 h-4 text-aic-blue shrink-0" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-aic-muted shrink-0" />
+            )}
+          </button>
+
+          {showVol1Supplement && (
+            <div className="p-6 border-t border-aic-line space-y-6">
+              <div className="flex flex-wrap gap-1.5 border-b border-aic-line pb-4">
+                {(
+                  [
+                    { id: 'equazioni', label: `Equazioni (${VOLUME1_EQUATIONS.length})` },
+                    { id: 'biometria', label: 'Biometria 9 Livelli' },
+                    { id: 'ciclo', label: '10 Risultanze & 7 Stadi' },
+                    { id: 'hardware', label: 'Hardware Biologico & LHCb' },
+                    { id: 'modelli', label: 'Pattern, Modelli & 432 Hz' },
+                    { id: 'bibliografia', label: `Bibliografia (${VOLUME1_BIBLIOGRAPHY_14.length})` },
+                  ] as const
+                ).map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setVol1Tab(t.id)}
+                    className={`px-3 py-1.5 text-[13px] font-semibold border rounded transition-colors cursor-pointer ${
+                      vol1Tab === t.id
+                        ? 'bg-aic-blue text-white border-aic-blue'
+                        : 'bg-white text-aic-ink border-aic-line hover:border-aic-blue'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              {vol1Tab === 'equazioni' && (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                  {VOLUME1_EQUATIONS.map((eq) => (
+                    <article
+                      key={eq.num}
+                      className="border border-aic-line rounded bg-aic-surface/40 p-4 space-y-1.5"
+                    >
+                      <p className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-aic-blue tabular-nums">
+                        Formula {eq.num} · {eq.category}
+                      </p>
+                      <h3 className="font-sans font-bold text-[15.5px] text-aic-ink">
+                        {eq.name}
+                      </h3>
+                      <p className="px-2.5 py-1.5 bg-white border border-aic-line rounded font-mono text-[13px] text-aic-blue overflow-x-auto">
+                        {eq.formula}
+                      </p>
+                      <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                        {eq.description}
+                      </p>
+                      <p className="text-[12.5px] text-aic-muted">{eq.linkage}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
+
+              {vol1Tab === 'biometria' && (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[13.5px]">
+                    <thead>
+                      <tr className="border-b-2 border-aic-line text-aic-blue">
+                        <th className="py-2 pr-3 font-bold">Liv.</th>
+                        <th className="py-2 pr-3 font-bold">Nome</th>
+                        <th className="py-2 pr-3 font-bold">Banda Hz</th>
+                        <th className="py-2 pr-3 font-bold">Coerenza EEG</th>
+                        <th className="py-2 pr-3 font-bold">HRV RMSSD</th>
+                        <th className="py-2 pr-3 font-bold">Sigillo</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-aic-line">
+                      {VOLUME1_SYNC_BIOMETRICS.map((row) => (
+                        <tr key={row.level} className="align-top">
+                          <td className="py-2.5 pr-3 font-bold text-aic-blue tabular-nums">
+                            {row.level}
+                          </td>
+                          <td className="py-2.5 pr-3">
+                            <span className="font-bold text-aic-ink block">{row.name}</span>
+                            <span className="text-[12.5px] text-aic-muted">{row.description}</span>
+                          </td>
+                          <td className="py-2.5 pr-3 whitespace-nowrap">{row.band}</td>
+                          <td className="py-2.5 pr-3 whitespace-nowrap">{row.coherence}</td>
+                          <td className="py-2.5 pr-3 whitespace-nowrap">{row.rmssd}</td>
+                          <td className="py-2.5 pr-3 font-mono text-[12.5px] text-aic-blue">
+                            {row.formula}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {vol1Tab === 'ciclo' && (
+                <div className="space-y-8">
+                  <div>
+                    <h3 className="font-sans font-bold text-[18px] text-aic-blue mb-3">
+                      I 7 Stadi del Ciclo Operativo AIC-EC-HZ
+                    </h3>
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                      {VOLUME1_CYCLE_7_STAGES.map((s) => (
+                        <li
+                          key={s.num}
+                          className="border border-aic-line rounded bg-aic-surface/40 p-3.5"
+                        >
+                          <p className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-aic-blue tabular-nums">
+                            Stadio {s.num}
+                          </p>
+                          <p className="font-sans font-bold text-[15px] text-aic-ink mt-0.5">
+                            {s.stage}
+                          </p>
+                          <p className="text-[13px] text-aic-body mt-0.5">{s.element}</p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div>
+                    <h3 className="font-sans font-bold text-[18px] text-aic-blue mb-3">
+                      Le 10 Risultanze Teoriche e Sperimentali Indipendenti
+                    </h3>
+                    <ol className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {VOLUME1_OUTCOMES_10.map((o) => (
+                        <li
+                          key={o.num}
+                          className="border border-aic-line rounded bg-white p-4 space-y-1"
+                        >
+                          <p className="text-[12px] font-bold text-aic-blue tabular-nums">
+                            {o.num}. {o.title}
+                          </p>
+                          {o.formula && (
+                            <p className="font-mono text-[12.5px] text-aic-ink bg-aic-surface px-2 py-1 rounded inline-block">
+                              {o.formula}
+                            </p>
+                          )}
+                          <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                            {o.description}
+                          </p>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              )}
+
+              {vol1Tab === 'hardware' && (
+                <div className="space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    {VOLUME1_BIO_TRANSDUCERS.map((bt) => (
+                      <article
+                        key={bt.title}
+                        className="border border-aic-line rounded bg-aic-surface/40 p-4 space-y-1.5"
+                      >
+                        <h3 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                          {bt.title}
+                        </h3>
+                        <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                          {bt.description}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    {VOLUME1_TECH_PARAMS.map((tp) => (
+                      <div
+                        key={tp.label}
+                        className="border border-aic-line rounded bg-white p-3.5"
+                      >
+                        <p className="text-[12px] text-aic-muted">{tp.label}</p>
+                        <p className="font-sans font-bold text-[15px] text-aic-blue mt-1 tabular-nums">
+                          {tp.value}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans font-bold text-[17px] text-aic-blue mb-2.5">
+                      Stati di Risonanza (Simulatore Campo Unificato AIC-EC-HZ)
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {VOLUME1_RESONANCE_STATES.map((rs) => (
+                        <div
+                          key={rs.title}
+                          className="border border-aic-line rounded bg-white p-4"
+                        >
+                          <p className="font-sans font-bold text-[14.5px] text-aic-ink">
+                            {rs.title}
+                          </p>
+                          <p className="text-[13.5px] text-aic-body mt-1">{rs.description}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <article className="border border-aic-line rounded bg-aic-surface p-5 space-y-1.5">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-blue">
+                      Nota scientifica {VOLUME1_LHCB_RESPONSE_2026.year} · {VOLUME1_LHCB_RESPONSE_2026.code}
+                    </p>
+                    <h3 className="font-sans font-bold text-[17px] text-aic-ink">
+                      {VOLUME1_LHCB_RESPONSE_2026.title}
+                    </h3>
+                    <p className="text-[14px] leading-[1.6] text-aic-body">
+                      {VOLUME1_LHCB_RESPONSE_2026.context}
+                    </p>
+                  </article>
+                </div>
+              )}
+
+              {vol1Tab === 'modelli' && (
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-sans font-bold text-[17px] text-aic-blue mb-2.5">
+                      I 6 Pattern di Connessione Isocronica
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {VOLUME1_PATTERNS_6.map((pt) => (
+                        <article
+                          key={pt.num}
+                          className="border border-aic-line rounded bg-aic-surface/40 p-4 space-y-1"
+                        >
+                          <p className="text-[11.5px] font-bold uppercase tracking-[0.04em] text-aic-blue">
+                            Pattern {pt.num} · {pt.subtitle}
+                          </p>
+                          <h4 className="font-sans font-bold text-[15px] text-aic-ink">
+                            {pt.title}
+                          </h4>
+                          <p className="text-[13.5px] text-aic-body">{pt.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans font-bold text-[17px] text-aic-blue mb-2.5">
+                      Modelli Comparativi di Riferimento
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {VOLUME1_COMPARATIVE_MODELS.map((cm) => (
+                        <article
+                          key={cm.author}
+                          className="border border-aic-line rounded bg-white p-4 space-y-1"
+                        >
+                          <p className="text-[12px] font-bold text-aic-blue">
+                            {cm.author} · {cm.period}
+                          </p>
+                          <h4 className="font-sans font-bold text-[15px] text-aic-ink">
+                            {cm.theory}
+                          </h4>
+                          <p className="text-[13.5px] text-aic-body">{cm.synthesis}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans font-bold text-[17px] text-aic-blue mb-2.5">
+                      Tracce musicali rappresentative (40 composizioni a 432 Hz)
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[13.5px] text-aic-body">
+                      {VOLUME1_REPRESENTATIVE_TRACKS_8.map((tr) => (
+                        <li
+                          key={tr}
+                          className="border border-aic-line rounded bg-aic-surface/30 px-3.5 py-2"
+                        >
+                          {tr}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {vol1Tab === 'bibliografia' && (
+                <ol className="divide-y divide-aic-line border border-aic-line rounded bg-white">
+                  {VOLUME1_BIBLIOGRAPHY_14.map((ref, idx) => (
+                    <li
+                      key={ref}
+                      className="px-4 py-2.5 text-[13.5px] leading-[1.55] text-aic-body flex items-baseline gap-2.5"
+                    >
+                      <span className="font-bold text-aic-blue tabular-nums w-6 shrink-0">
+                        {idx + 1}.
+                      </span>
+                      <span>{ref}</span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Integrazione PDF precedenti — Sezione AIC (12 pp.) e Inizio e Presentazione (204 pp.) */}
+      <section
+        aria-labelledby="prev-pdf-supplement-title"
+        className="pt-10 border-t border-aic-line"
+      >
+        <div className="border border-aic-line rounded-lg bg-white overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setShowPrevPdfSupplement((prev) => !prev)}
+            className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#f7f9fc] transition-colors cursor-pointer"
+            aria-expanded={showPrevPdfSupplement}
+          >
+            <div>
+              <p className="text-[11.5px] font-bold uppercase tracking-[0.06em] text-aic-muted">
+                Integrazione additiva · PDF precedenti (senza sostituzioni)
+              </p>
+              <h2
+                id="prev-pdf-supplement-title"
+                className="mt-0.5 font-sans font-bold text-[19px] text-aic-blue"
+              >
+                Integrazione Sezione AIC (12 pp.) e Inizio e Presentazione (204 pp.)
+              </h2>
+            </div>
+            {showPrevPdfSupplement ? (
+              <ChevronUp className="w-5 h-5 text-aic-blue shrink-0" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-aic-blue shrink-0" />
+            )}
+          </button>
+
+          {showPrevPdfSupplement && (
+            <div className="px-5 pb-6 pt-3 border-t border-aic-line space-y-5 bg-[#fafcff]">
+              <p className="text-[14px] leading-[1.6] text-aic-body">
+                Solo gli elementi non già presenti nel sito, estratti dai due PDF allegati{' '}
+                <em>PDF Sezione AIC</em> (12 pp.) e <em>PDF Inizio e Presentazione</em> (204 pp.).
+                Tutti i contenuti già esistenti, i protocolli legali e i nomi completi restano
+                invariati.
+              </p>
+
+              <div className="flex flex-wrap gap-2">
+                {(
+                  [
+                    ['presidio', 'Sospensione 2024 e 3 Valori'],
+                    ['frequenze', 'Studio Frequenze e Sintonizzatore'],
+                    ['volumi', 'Layout 3D Sede e Registro ex FAIC'],
+                    ['documentario', 'Serie 3 Parti (40 episodi)'],
+                  ] as const
+                ).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setPrevPdfTab(id)}
+                    className={`px-3 py-1.5 rounded text-[13px] font-bold border transition-colors cursor-pointer ${
+                      prevPdfTab === id
+                        ? 'bg-aic-blue text-white border-aic-blue'
+                        : 'bg-white text-aic-blue border-aic-line hover:bg-[#eef4fb]'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
+              {prevPdfTab === 'presidio' && (
+                <div className="space-y-4">
+                  <div className="p-4 border border-aic-line rounded bg-white space-y-2">
+                    <p className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-aic-muted">
+                      {FONDAZIONE_AIC_SUSPENSION_NOTE.date} · Fondazione AIC (distinta dal progetto futuro Fondazione Falace)
+                    </p>
+                    <h3 className="font-sans font-bold text-[16.5px] text-aic-blue">
+                      {FONDAZIONE_AIC_SUSPENSION_NOTE.title}
+                    </h3>
+                    <p className="text-[14px] leading-[1.6] text-aic-body">
+                      {FONDAZIONE_AIC_SUSPENSION_NOTE.text}
+                    </p>
+                    <p className="text-[13.5px] italic leading-[1.6] text-aic-body">
+                      {FONDAZIONE_AIC_SUSPENSION_NOTE.rationale}
+                    </p>
+                    <p className="text-[12.5px] text-aic-muted">
+                      {FONDAZIONE_AIC_SUSPENSION_NOTE.note}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue mb-2.5">
+                      I 3 Valori di Presidio del Sincronismo d’Origine
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      {PRESIDIO_VALUES_3.map((val) => (
+                        <div
+                          key={val.num}
+                          className="p-4 border border-aic-line rounded bg-white space-y-1.5"
+                        >
+                          <p className="text-[12px] font-bold text-aic-muted tabular-nums">
+                            {val.num}
+                          </p>
+                          <h4 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                            {val.title}
+                          </h4>
+                          <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                            {val.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {prevPdfTab === 'frequenze' && (
+                <div className="space-y-5">
+                  <div>
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue mb-2.5">
+                      Composizioni &amp; Canali (Studio Frequenze — Track 01–04)
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      {STUDIO_FREQUENZE_TRACKS_4.map((track) => (
+                        <div
+                          key={track.code}
+                          className="p-4 border border-aic-line rounded bg-white space-y-1.5"
+                        >
+                          <p className="text-[11.5px] font-bold uppercase tracking-[0.05em] text-aic-muted">
+                            {track.code} · {track.rights}
+                          </p>
+                          <h4 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                            {track.title}
+                          </h4>
+                          <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                            {track.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="p-4 border border-aic-line rounded bg-white space-y-3">
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                      Sintonizzatore Hertziano AIC — 5 portanti risonanti
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      {SINTONIZZATORE_CARRIERS_5.map((carrier) => (
+                        <li
+                          key={carrier.hz}
+                          className="px-3.5 py-2.5 border border-aic-line rounded bg-[#fafcff]"
+                        >
+                          <p className="font-sans font-bold text-[15px] text-aic-blue tabular-nums">
+                            {carrier.hz}
+                          </p>
+                          <p className="text-[13px] text-aic-body">{carrier.label}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-[12.5px] leading-[1.55] text-aic-muted">
+                      * {SINTONIZZATORE_NOTE}
+                    </p>
+                  </div>
+                </div>
+              )}
+
+              {prevPdfTab === 'volumi' && (
+                <div className="space-y-5">
+                  <div className="p-4 border border-aic-line rounded bg-white space-y-3">
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                      Progetto Metrico &amp; Architettonico Sede AIC — Volume II (Layout 3D, 10 pagine)
+                    </h3>
+                    <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {SEDE_AIC_VOLUME2_INDEX_10.map((entry) => (
+                        <li
+                          key={entry.page}
+                          className="px-3 py-2 border border-aic-line rounded bg-[#fafcff] flex items-center justify-between gap-3 text-[13.5px]"
+                        >
+                          <span className="text-aic-ink font-medium">{entry.title}</span>
+                          <span className="text-aic-muted font-bold tabular-nums shrink-0">
+                            {entry.page}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <div className="p-4 border border-aic-line rounded bg-white space-y-2.5">
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                      Volumi Notarili collegati (II–IV)
+                    </h3>
+                    <ul className="divide-y divide-aic-line">
+                      {RELATED_NOTARIAL_VOLUMES.map((vol) => (
+                        <li key={vol.title} className="py-2.5 text-[13.5px] leading-[1.55]">
+                          <strong className="text-aic-blue">{vol.title}:</strong>{' '}
+                          <span className="text-aic-body">{vol.detail}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="p-4 border border-aic-line rounded bg-white space-y-2.5">
+                    <h3 className="font-sans font-bold text-[15.5px] text-aic-blue">
+                      Fondazione AIC · Registro Storico e Tutela Legale (ex FAIC) — Indice 11 capitoli
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 text-[13.5px] text-aic-body">
+                      {EX_FAIC_CHAPTERS_11.map((ch) => (
+                        <li key={ch} className="py-1 border-b border-aic-line/60">
+                          {ch}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              )}
+
+              {prevPdfTab === 'documentario' && (
+                <div className="space-y-4">
+                  <div className="p-4 border border-aic-line rounded bg-white">
+                    <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-aic-muted">
+                      {DOC_SERIES_SUMMARY.totalEpisodes} episodi complessivi ·{' '}
+                      {DOC_SERIES_SUMMARY.uploadedEpisodes} caricati ·{' '}
+                      {DOC_SERIES_SUMMARY.uploadingEpisodes} in corso di caricamento
+                    </p>
+                    <p className="mt-1.5 text-[14px] leading-[1.6] text-aic-body">
+                      {DOC_SERIES_SUMMARY.note}
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    {DOC_SERIES_3_PARTS.map((ep) => (
+                      <div
+                        key={ep.part}
+                        className="p-4 border border-aic-line rounded bg-white space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2 text-[11.5px] font-bold uppercase tracking-[0.04em]">
+                          <span className="text-aic-blue">{ep.part}</span>
+                          <span className={ep.live ? 'text-aic-blue' : 'text-aic-muted'}>
+                            {ep.status}
+                          </span>
+                        </div>
+                        <h4 className="font-sans font-bold text-[15.5px] leading-[1.35] text-aic-ink">
+                          {ep.title}
+                        </h4>
+                        <p className="text-[13.5px] leading-[1.55] text-aic-body">
+                          {ep.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* Registro Integrato Garanzie */}
@@ -544,22 +1283,28 @@ export function AicPage({ onOpenEnciclopedia, onSelectPeriod }: AicPageProps) {
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
         <p className="mt-3 text-[13.5px] text-aic-muted">
           Premio Sviluppo Sostenibile Ecomondo 2014, con adesione del Presidente

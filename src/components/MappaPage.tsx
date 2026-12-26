@@ -1,6 +1,14 @@
 import { useMemo, useState } from 'react';
 import { ExternalLink, X } from 'lucide-react';
 import { INTEGRATED_GUARANTEE_REGISTER } from '../data/aicPageData';
+import {
+  INSTITUTION_LOGOS,
+  resolvePrimaryInstitutionLogo,
+} from '../data/bookCovers';
+import {
+  InstitutionLogoBadge,
+  InstitutionLogoRow,
+} from './InstitutionLogo';
 import { INSTITUTIONAL_PLACES } from '../data/portalCatalogs';
 import {
   CHRONO_ERA_BUCKETS,
@@ -514,9 +522,10 @@ export function MappaPage({ onSelectPeriod }: MappaPageProps) {
                 href={selectedNode.record.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[14px] font-bold text-aic-blue hover:underline"
+                className="inline-flex items-center gap-2 text-[14px] font-bold text-aic-blue hover:underline"
               >
-                Apri deposito Zenodo-CERN
+                <InstitutionLogoBadge logo={INSTITUTION_LOGOS.zenodoCern} size="xs" />
+                <span>Apri deposito Zenodo-CERN</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
@@ -600,6 +609,11 @@ export function MappaPage({ onSelectPeriod }: MappaPageProps) {
                 <p className="mt-0.5 text-[14.5px] leading-[1.55] text-aic-body">
                   {p.detail}
                 </p>
+                <InstitutionLogoRow
+                  text={`${p.institution} ${p.detail}`}
+                  size="sm"
+                  className="mt-2"
+                />
               </div>
             </li>
           ))}
@@ -621,22 +635,28 @@ export function MappaPage({ onSelectPeriod }: MappaPageProps) {
           role="list"
           className="mt-4 divide-y divide-aic-line border border-aic-line rounded-lg bg-white overflow-hidden"
         >
-          {INTEGRATED_GUARANTEE_REGISTER.map((row) => (
-            <li
-              key={row.num}
-              className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <span className="text-[15.5px] text-aic-ink font-medium">
-                <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
-                  {row.num}.
-                </strong>
-                {row.entity}
-              </span>
-              <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
-                {row.value}
-              </span>
-            </li>
-          ))}
+          {INTEGRATED_GUARANTEE_REGISTER.map((row) => {
+            const logo = resolvePrimaryInstitutionLogo(row.entity);
+            return (
+              <li
+                key={row.num}
+                className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span className="inline-flex items-center gap-3 text-[15.5px] text-aic-ink font-medium min-w-0">
+                  {logo && <InstitutionLogoBadge logo={logo} size="sm" />}
+                  <span>
+                    <strong className="font-bold text-aic-blue tabular-nums mr-1.5">
+                      {row.num}.
+                    </strong>
+                    {row.entity}
+                  </span>
+                </span>
+                <span className="text-[14.5px] font-bold text-aic-muted tabular-nums">
+                  {row.value}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       </section>
 
